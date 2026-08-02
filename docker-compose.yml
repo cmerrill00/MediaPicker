@@ -1,0 +1,17 @@
+services:
+  watch-wheel:
+    build: .
+    container_name: watch-wheel
+    ports:
+      - "5050:5000"
+    volumes:
+      - watch-wheel-data:/data
+    environment:
+      - DATA_DIR=/data
+      - PORT=5000
+      - TMDB_API_KEY=${TMDB_API_KEY:-}
+      - TMDB_REGION=${TMDB_REGION:-US}
+    restart: unless-stopped
+
+volumes:
+  watch-wheel-data:

@@ -1,0 +1,1341 @@
+{
+  "version": 1,
+  "settings": {
+    "weightingEnabled": false,
+    "reductionPercent": 50,
+    "withinDays": 7
+  },
+  "entries": [
+    {
+      "id": "def-shawshank",
+      "type": "movie",
+      "title": "The Shawshank Redemption",
+      "releaseYear": 1994,
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Philo",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+      "overview": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope.",
+      "tmdbId": 278,
+      "runtimeMinutes": 142,
+      "voteAverage": 8.727,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-godfather",
+      "type": "movie",
+      "title": "The Godfather",
+      "releaseYear": 1972,
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "fuboTV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Roku Premium Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+      "overview": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody revenge.",
+      "tmdbId": 238,
+      "runtimeMinutes": 175,
+      "voteAverage": 8.7,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-darkknight",
+      "type": "movie",
+      "title": "The Dark Knight",
+      "releaseYear": 2008,
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
+      "tmdbId": 155,
+      "runtimeMinutes": 152,
+      "voteAverage": 8.534,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-pulpfiction",
+      "type": "movie",
+      "title": "Pulp Fiction",
+      "releaseYear": 1994,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Comedy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "MGM+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Philo",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "MGM Plus",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Roku Premium Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "The Roku Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+      "overview": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+      "tmdbId": 680,
+      "runtimeMinutes": 154,
+      "voteAverage": 8.482,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-forrestgump",
+      "type": "movie",
+      "title": "Forrest Gump",
+      "releaseYear": 1994,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium Plus",
+          "source": "tmdb"
+        },
+        {
+          "name": "Wonder Project Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Kanopy",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+      "overview": "A man with a low IQ has accomplished great things in his life and been present during significant historic events\u2014in each case, far exceeding what anyone imagined he could do. But despite all he has achieved, his one true love eludes him.",
+      "tmdbId": 13,
+      "runtimeMinutes": 142,
+      "voteAverage": 8.464,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-inception",
+      "type": "movie",
+      "title": "Inception",
+      "releaseYear": 2010,
+      "genres": [
+        "Action",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "MGM Plus Roku Premium Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
+      "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+      "tmdbId": 27205,
+      "runtimeMinutes": 148,
+      "voteAverage": 8.4,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-matrix",
+      "type": "movie",
+      "title": "The Matrix",
+      "releaseYear": 1999,
+      "genres": [
+        "Action",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+      "overview": "Set in the 22nd century, The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now rule the earth.",
+      "tmdbId": 603,
+      "runtimeMinutes": 136,
+      "voteAverage": 8.253,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-interstellar",
+      "type": "movie",
+      "title": "Interstellar",
+      "releaseYear": 2014,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Hulu",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Roku Premium Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+      "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+      "tmdbId": 157336,
+      "runtimeMinutes": 169,
+      "voteAverage": 8.483,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-gladiator",
+      "type": "movie",
+      "title": "Gladiator",
+      "releaseYear": 2000,
+      "genres": [
+        "Action",
+        "Drama",
+        "Adventure"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "fuboTV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Kanopy",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/wN2xWp1eIwCKOD0BHTcErTBv1Uq.jpg",
+      "overview": "After the death of Emperor Marcus Aurelius, his devious son takes power and demotes Maximus, one of Rome's most capable generals who Marcus preferred. Eventually, Maximus is forced to become a gladiator and battle to the death against other men for the amusement of paying audiences.",
+      "tmdbId": 98,
+      "runtimeMinutes": 155,
+      "voteAverage": 8.23,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-jurassicpark",
+      "type": "movie",
+      "title": "Jurassic Park",
+      "releaseYear": 1993,
+      "genres": [
+        "Adventure",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/b1xCNnyrPebIc7EWNZIa6jhb1Ww.jpg",
+      "overview": "A wealthy entrepreneur secretly creates a theme park featuring living dinosaurs drawn from prehistoric DNA. Before opening day, he invites a team of experts and his two eager grandchildren to experience the park and help calm anxious investors. However, the park is anything but amusing as the security systems go off-line and the dinosaurs escape.",
+      "tmdbId": 329,
+      "runtimeMinutes": 127,
+      "voteAverage": 7.976,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-titanic",
+      "type": "movie",
+      "title": "Titanic",
+      "releaseYear": 1997,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Hulu",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Starz Apple TV Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Roku Premium Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium Plus",
+          "source": "tmdb"
+        },
+        {
+          "name": "Kanopy",
+          "source": "tmdb"
+        },
+        {
+          "name": "Hoopla",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube Free",
+          "source": "tmdb"
+        },
+        {
+          "name": "Tubi TV",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+      "overview": "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fianc\u00e9. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. Rose tells the whole story from Titanic's departure through to its death\u2014on its first and last voyage\u2014on April 15, 1912.",
+      "tmdbId": 597,
+      "runtimeMinutes": 194,
+      "voteAverage": 7.902,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-fellowship",
+      "type": "movie",
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "releaseYear": 2001,
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+      "overview": "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator. Along the way, a fellowship is formed to protect the ringbearer and make sure that the ring arrives at its final destination: Mt. Doom, the only place where it can be destroyed.",
+      "tmdbId": 120,
+      "runtimeMinutes": 179,
+      "voteAverage": 8.44,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-starwars",
+      "type": "movie",
+      "title": "Star Wars: A New Hope",
+      "releaseYear": 1977,
+      "genres": [
+        "Adventure",
+        "Action",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Disney Plus",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
+      "overview": "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire. Venturesome Luke Skywalker and dashing captain Han Solo team together with the loveable robot duo R2-D2 and C-3PO to rescue the beautiful princess and restore peace and justice in the Empire.",
+      "tmdbId": 11,
+      "runtimeMinutes": 121,
+      "voteAverage": 8.206,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-backtofuture",
+      "type": "movie",
+      "title": "Back to the Future",
+      "releaseYear": 1985,
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
+      "overview": "Eighties teenager Marty McFly is accidentally sent back in time to 1955, inadvertently disrupting his parents' first meeting and attracting his mother's romantic interest. Marty must repair the damage to history by rekindling his parents' romance and - with the help of his eccentric inventor friend Doc Brown - return to 1985.",
+      "tmdbId": 105,
+      "runtimeMinutes": 116,
+      "voteAverage": 8.327,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-goodfellas",
+      "type": "movie",
+      "title": "Goodfellas",
+      "releaseYear": 1990,
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "AMC+ Roku Premium Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
+      "overview": "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway.",
+      "tmdbId": 769,
+      "runtimeMinutes": 145,
+      "voteAverage": 8.452,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-silencelambs",
+      "type": "movie",
+      "title": "The Silence of the Lambs",
+      "releaseYear": 1991,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "fuboTV",
+          "source": "tmdb"
+        },
+        {
+          "name": "MGM+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Philo",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Criterion Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "MGM Plus",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+      "overview": "Clarice Starling is a top student at the FBI's training academy.  Jack Crawford wants Clarice to interview Dr. Hannibal Lecter, a brilliant psychiatrist who is also a violent psychopath, serving life behind bars for various acts of murder and cannibalism.  Crawford believes that Lecter may have insight into a case and that Starling, as an attractive young woman, may be just the bait to draw him out.",
+      "tmdbId": 274,
+      "runtimeMinutes": 119,
+      "voteAverage": 8.345,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-fightclub",
+      "type": "movie",
+      "title": "Fight Club",
+      "releaseYear": 1999,
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+      "overview": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
+      "tmdbId": 550,
+      "runtimeMinutes": 139,
+      "voteAverage": 8.438,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-parasite",
+      "type": "movie",
+      "title": "Parasite",
+      "releaseYear": 2019,
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Kanopy",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+      "tmdbId": 496243,
+      "runtimeMinutes": 133,
+      "voteAverage": 8.489,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-toystory",
+      "type": "movie",
+      "title": "Toy Story",
+      "releaseYear": 1995,
+      "genres": [
+        "Family",
+        "Comedy",
+        "Animation",
+        "Adventure"
+      ],
+      "category": "Kids",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Disney Plus",
+          "source": "tmdb"
+        },
+        {
+          "name": "Hulu",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+      "overview": "Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate Buzz and Woody from their owner, the duo eventually learns to put aside their differences.",
+      "tmdbId": 862,
+      "runtimeMinutes": 81,
+      "voteAverage": 7.984,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-spiritedaway",
+      "type": "movie",
+      "title": "Spirited Away",
+      "releaseYear": 2001,
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy"
+      ],
+      "category": "Kids",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+      "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+      "tmdbId": 129,
+      "runtimeMinutes": 125,
+      "voteAverage": 8.534,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-madmax",
+      "type": "movie",
+      "title": "Mad Max: Fury Road",
+      "releaseYear": 2015,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+      "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken, and most everyone is crazed fighting for the necessities of life. Within this world exist two rebels on the run who just might be able to restore order.",
+      "tmdbId": 76341,
+      "runtimeMinutes": 121,
+      "voteAverage": 7.636,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-getout",
+      "type": "movie",
+      "title": "Get Out",
+      "releaseYear": 2017,
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Horror"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+      "overview": "Chris and his girlfriend Rose go upstate to visit her parents for the weekend. At first, Chris reads the family's overly accommodating behavior as nervous attempts to deal with their daughter's interracial relationship, but as the weekend progresses, a series of increasingly disturbing discoveries lead him to a truth that he never could have imagined.",
+      "tmdbId": 419430,
+      "runtimeMinutes": 104,
+      "voteAverage": 7.624,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-lalaland",
+      "type": "movie",
+      "title": "La La Land",
+      "releaseYear": 2016,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "category": "Date Night",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [],
+      "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+      "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart.",
+      "tmdbId": 313369,
+      "runtimeMinutes": 129,
+      "voteAverage": 7.897,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-knivesout",
+      "type": "movie",
+      "title": "Knives Out",
+      "releaseYear": 2019,
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Mystery"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Peacock Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium Plus",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+      "overview": "When renowned crime novelist Harlan Thrombey is found dead at his estate just after his 85th birthday, the inquisitive and debonair Detective Benoit Blanc is mysteriously enlisted to investigate. From Harlan's dysfunctional family to his devoted staff, Blanc sifts through a web of red herrings and self-serving lies to uncover the truth behind Harlan's untimely death.",
+      "tmdbId": 546554,
+      "runtimeMinutes": 131,
+      "voteAverage": 7.84,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-breakingbad",
+      "type": "tv",
+      "title": "Breaking Bad",
+      "releaseYear": 2008,
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+      "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+      "tmdbId": 1396,
+      "runtimeMinutes": null,
+      "voteAverage": 8.949,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-thewire",
+      "type": "tv",
+      "title": "The Wire",
+      "releaseYear": 2002,
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+      "overview": "Told from the points of view of both the Baltimore homicide and narcotics detectives and their targets, the series captures a universe in which the national war on drugs has become a permanent, self-sustaining bureaucracy, and distinctions between good and evil are routinely obliterated.",
+      "tmdbId": 1438,
+      "runtimeMinutes": null,
+      "voteAverage": 8.637,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-got",
+      "type": "tv",
+      "title": "Game of Thrones",
+      "releaseYear": 2011,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+      "overview": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night's Watch, is all that stands between the realms of men and icy horrors beyond.",
+      "tmdbId": 1399,
+      "runtimeMinutes": null,
+      "voteAverage": 8.468,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-theoffice",
+      "type": "tv",
+      "title": "The Office",
+      "releaseYear": 2005,
+      "genres": [
+        "Comedy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Peacock Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium Plus",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
+      "overview": "The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.",
+      "tmdbId": 2316,
+      "runtimeMinutes": null,
+      "voteAverage": 8.6,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-friends",
+      "type": "tv",
+      "title": "Friends",
+      "releaseYear": 1994,
+      "genres": [
+        "Comedy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "TBS",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
+      "overview": "Six young people from New York City, on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the perfect antidote to the pressures of life.",
+      "tmdbId": 1668,
+      "runtimeMinutes": null,
+      "voteAverage": 8.413,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-strangerthings",
+      "type": "tv",
+      "title": "Stranger Things",
+      "releaseYear": 2016,
+      "genres": [
+        "Action & Adventure",
+        "Mystery",
+        "Sci-Fi & Fantasy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+      "overview": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.",
+      "tmdbId": 66732,
+      "runtimeMinutes": null,
+      "voteAverage": 8.556,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-sopranos",
+      "type": "tv",
+      "title": "The Sopranos",
+      "releaseYear": 1999,
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
+      "overview": "The story of New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces as he tries to balance the conflicting requirements of his home life and the criminal organization he heads. Those difficulties are often highlighted through his ongoing professional relationship with psychiatrist Jennifer Melfi. The show features Tony's family members and Mafia associates in prominent roles and story arcs, most notably his wife Carmela and his cousin and prot\u00e9g\u00e9 Christopher Moltisanti.",
+      "tmdbId": 1398,
+      "runtimeMinutes": null,
+      "voteAverage": 8.671,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-bettercallsaul",
+      "type": "tv",
+      "title": "Better Call Saul",
+      "releaseYear": 2015,
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/zjg4jpK1Wp2kiRvtt5ND0kznako.jpg",
+      "overview": "Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his destiny, and, more immediately, hustling to make ends meet. Working alongside, and, often, against Jimmy, is \u201cfixer\u201d Mike Ehrmantraut. The series tracks Jimmy\u2019s transformation into Saul Goodman, the man who puts \u201ccriminal\u201d in \u201ccriminal lawyer\".",
+      "tmdbId": 60059,
+      "runtimeMinutes": null,
+      "voteAverage": 8.71,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-mandalorian",
+      "type": "tv",
+      "title": "The Mandalorian",
+      "releaseYear": 2019,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Action & Adventure"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Disney Plus",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg",
+      "overview": "After the fall of the Galactic Empire, lawlessness has spread throughout the galaxy. A lone gunfighter makes his way through the outer reaches, earning his keep as a bounty hunter.",
+      "tmdbId": 82856,
+      "runtimeMinutes": null,
+      "voteAverage": 8.408,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-fargo",
+      "type": "tv",
+      "title": "Fargo",
+      "releaseYear": 2014,
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Hulu",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/a3VW6khsyUVKrG0GBCWFG3NzWPX.jpg",
+      "overview": "A close-knit anthology series dealing with stories involving malice, violence and murder based in and around Minnesota.",
+      "tmdbId": 60622,
+      "runtimeMinutes": null,
+      "voteAverage": 8.288,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-succession",
+      "type": "tv",
+      "title": "Succession",
+      "releaseYear": 2018,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg",
+      "overview": "Follow the lives of the Roy family as they contemplate their future once their aging father begins to step back from the media and entertainment conglomerate they control.",
+      "tmdbId": 76331,
+      "runtimeMinutes": null,
+      "voteAverage": 8.301,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-thecrown",
+      "type": "tv",
+      "title": "The Crown",
+      "releaseYear": 2016,
+      "genres": [
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/1M876KPjulVwppEpldhdc8V4o68.jpg",
+      "overview": "The gripping, decades-spanning inside story of Her Majesty Queen Elizabeth II and the Prime Ministers who shaped Britain's post-war destiny. \n\nThe Crown tells the inside story of two of the most famous addresses in the world \u2013 Buckingham Palace and 10 Downing Street \u2013 and the intrigues, love lives and machinations behind the great events that shaped the second half of the 20th century. Two houses, two courts, one Crown.",
+      "tmdbId": 65494,
+      "runtimeMinutes": null,
+      "voteAverage": 8.184,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-chernobyl",
+      "type": "tv",
+      "title": "Chernobyl",
+      "releaseYear": 2019,
+      "genres": [
+        "Drama"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "HBO Max Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "YouTube TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "HBO Max",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+      "overview": "The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save Europe from unimaginable disaster.",
+      "tmdbId": 87108,
+      "runtimeMinutes": null,
+      "voteAverage": 8.721,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-tedlasso",
+      "type": "tv",
+      "title": "Ted Lasso",
+      "releaseYear": 2020,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Amazon Prime Video",
+          "source": "tmdb"
+        },
+        {
+          "name": "Apple TV",
+          "source": "tmdb"
+        },
+        {
+          "name": "Amazon Prime Video with Ads",
+          "source": "tmdb"
+        },
+        {
+          "name": "Apple TV Amazon Channel",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/5fhZdwP1DVJ0FyVH6vrFdHwpXIn.jpg",
+      "overview": "Ted Lasso, an American football coach, moves to England when he's hired to manage a soccer team\u2014despite having no experience. With cynical players and a doubtful town, will he get them to see the Ted Lasso Way?",
+      "tmdbId": 97546,
+      "runtimeMinutes": null,
+      "voteAverage": 8.34,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-brooklyn99",
+      "type": "tv",
+      "title": "Brooklyn Nine-Nine",
+      "releaseYear": 2013,
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "category": "",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        },
+        {
+          "name": "Peacock Premium Plus",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg",
+      "overview": "A single-camera ensemble comedy following the lives of an eclectic group of detectives in a New York precinct, including one slacker who is forced to shape up when he gets a new boss.",
+      "tmdbId": 48891,
+      "runtimeMinutes": null,
+      "voteAverage": 8.209,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    },
+    {
+      "id": "def-avatartla",
+      "type": "tv",
+      "title": "Avatar: The Last Airbender",
+      "releaseYear": 2005,
+      "genres": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "category": "Kids",
+      "weight": 100,
+      "notes": "",
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Premium",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Essential",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount Plus Apple TV Channel ",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Amazon Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Paramount+ Roku Premium Channel",
+          "source": "tmdb"
+        },
+        {
+          "name": "Netflix Standard with Ads",
+          "source": "tmdb"
+        },
+        {
+          "name": "Amazon Prime Video",
+          "source": "tmdb"
+        }
+      ],
+      "posterPath": "/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+      "overview": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+      "tmdbId": 246,
+      "runtimeMinutes": null,
+      "voteAverage": 8.775,
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+    }
+  ]
+}
