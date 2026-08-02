@@ -12,6 +12,22 @@ const WTW_PRESETS = [
 const TMDB_IMG_SMALL = "https://image.tmdb.org/t/p/w92";
 const TMDB_IMG_MEDIUM = "https://image.tmdb.org/t/p/w185";
 
+// Inline icons (stroke uses currentColor, so they pick up theme colors and
+// the .icon-btn hover state instead of rendering as fixed-color emoji).
+const ICON_EDIT =
+  '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.8" width="15" height="8.2" rx="1.1"/><g transform="rotate(-9 2.7 8.6)"><rect x="2.5" y="3.3" width="15" height="4.2" rx="1"/><path d="M4.5 3.3L6.5 7.5"/><path d="M9 3.3L11 7.5"/><path d="M13.5 3.3L15.5 7.5"/></g></svg>';
+const ICON_DELETE =
+  '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4.5" y1="4.5" x2="15.5" y2="15.5"/><line x1="15.5" y1="4.5" x2="4.5" y2="15.5"/></svg>';
+const ICON_SAVE =
+  '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.3l4 4 9-9"/></svg>';
+
+// Type-indicator icons (movie / TV), sized in em so they scale with whatever
+// text or placeholder box they're dropped into.
+const ICON_MOVIE =
+  '<svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><rect x="3.5" y="2.5" width="13" height="15" rx="1.3"/><line x1="3.5" y1="7.2" x2="16.5" y2="7.2"/><line x1="3.5" y1="12.8" x2="16.5" y2="12.8"/><rect x="8.7" y="4" width="2.6" height="1.6" rx="0.4"/><rect x="8.7" y="14.4" width="2.6" height="1.6" rx="0.4"/></svg>';
+const ICON_TV =
+  '<svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><rect x="6" y="3.5" width="11" height="8" rx="1.3"/><rect x="3" y="8" width="11" height="8" rx="1.3"/></svg>';
+
 // TMDB's terms prohibit caching API data for more than 6 months — nudge a
 // refresh well before that limit rather than right up against it.
 const TMDB_STALE_DAYS = 150;
@@ -235,7 +251,7 @@ settingsToggle.addEventListener("click", () => settingsPanel.classList.toggle("h
 // (before paint); here we just sync the dropdown and persist changes.
 const themeSelect = document.getElementById("theme-select");
 if (themeSelect) {
-  themeSelect.value = document.documentElement.dataset.theme || "onyx";
+  themeSelect.value = document.documentElement.dataset.theme || "carbon";
   themeSelect.addEventListener("change", () => {
     document.documentElement.dataset.theme = themeSelect.value;
     try { localStorage.setItem("watchWheelTheme", themeSelect.value); } catch (e) {}
@@ -300,7 +316,7 @@ function makeListManageItem(l) {
   const delBtn = document.createElement("button");
   delBtn.className   = "icon-btn del";
   delBtn.title       = "Delete list";
-  delBtn.textContent = "✕";
+  delBtn.innerHTML   = ICON_DELETE;
   delBtn.addEventListener("click", () => deleteList(l.id));
 
   li.append(nameInput, delBtn);
@@ -797,12 +813,17 @@ function renderFilters() {
   typeRow.appendChild(makeChip("All", activeType === null, () => {
     activeType = null; renderFilters(); renderReel(); updateSpinBtn();
   }));
-  typeRow.appendChild(makeChip("🎬 Movies", activeType === "movie", () => {
+  const movieChip = makeChip("Movies", activeType === "movie", () => {
     activeType = activeType === "movie" ? null : "movie"; renderFilters(); renderReel(); updateSpinBtn();
-  }));
-  typeRow.appendChild(makeChip("📺 TV Shows", activeType === "tv", () => {
+  });
+  movieChip.innerHTML = ICON_MOVIE + " Movies";
+  typeRow.appendChild(movieChip);
+
+  const tvChip = makeChip("TV Shows", activeType === "tv", () => {
     activeType = activeType === "tv" ? null : "tv"; renderFilters(); renderReel(); updateSpinBtn();
-  }));
+  });
+  tvChip.innerHTML = ICON_TV + " TV Shows";
+  typeRow.appendChild(tvChip);
 
   const listScoped = activeListId ? entries.filter(e => (e.listIds || []).includes(activeListId)) : entries;
   const typeScoped = listScoped.filter(e => !activeType || e.type === activeType);
@@ -971,7 +992,7 @@ function createListMembershipEditor(initialListIds) {
     if (lists.length === 0) {
       const msg = document.createElement("p");
       msg.className = "list-membership-empty";
-      msg.textContent = "No lists yet — create one from 📋 above the wheel.";
+      msg.textContent = "No lists yet — create one from the ticket icon above the wheel.";
       root.appendChild(msg);
       return;
     }
@@ -1036,7 +1057,7 @@ function makePosterEl(entry, className, placeholderClassName) {
   }
   const div = document.createElement("div");
   div.className = placeholderClassName;
-  div.textContent = entry.type === "tv" ? "📺" : "🎬";
+  div.innerHTML = entry.type === "tv" ? ICON_TV : ICON_MOVIE;
   return div;
 }
 
@@ -1076,13 +1097,13 @@ function makeEntryItem(entry) {
   const editBtn = document.createElement("button");
   editBtn.className   = "icon-btn";
   editBtn.title       = "Edit";
-  editBtn.textContent = "✏️";
+  editBtn.innerHTML   = ICON_EDIT;
   editBtn.addEventListener("click", () => enterEditMode(li, entry));
 
   const delBtn = document.createElement("button");
   delBtn.className   = "icon-btn del";
   delBtn.title       = "Delete";
-  delBtn.textContent = "✕";
+  delBtn.innerHTML   = ICON_DELETE;
   delBtn.addEventListener("click", () => removeEntry(entry.id));
 
   li.append(poster, titleSpan, catBadge, yearBadge, ...listBadges);
@@ -1141,10 +1162,10 @@ function enterEditMode(li, entry) {
   runtimeInput.placeholder = "Runtime (min)"; runtimeInput.className = "edit-input edit-runtime";
 
   const saveBtn = document.createElement("button");
-  saveBtn.className = "icon-btn"; saveBtn.title = "Save"; saveBtn.textContent = "💾";
+  saveBtn.className = "icon-btn"; saveBtn.title = "Save"; saveBtn.innerHTML = ICON_SAVE;
 
   const cancelBtn = document.createElement("button");
-  cancelBtn.className = "icon-btn del"; cancelBtn.title = "Cancel"; cancelBtn.textContent = "✕";
+  cancelBtn.className = "icon-btn del"; cancelBtn.title = "Cancel"; cancelBtn.innerHTML = ICON_DELETE;
 
   const typeToggle = document.createElement("div");
   typeToggle.className = "search-type-toggle";
@@ -1298,7 +1319,7 @@ function renderSearchResults(results) {
       }
       const div = document.createElement("div");
       div.className = "search-result-poster-placeholder";
-      div.textContent = r.type === "tv" ? "📺" : "🎬";
+      div.innerHTML = r.type === "tv" ? ICON_TV : ICON_MOVIE;
       return div;
     })();
     const title = document.createElement("span");
@@ -1478,7 +1499,7 @@ function makeHistoryItem(entry) {
 
   const label      = document.createElement("span");
   label.className  = "history-label";
-  label.textContent = (entry.type === "tv" ? "📺 " : "🎬 ") + entry.title;
+  label.textContent = entry.title;
 
   const dateSpan     = document.createElement("span");
   dateSpan.className = "history-date";
@@ -1488,7 +1509,7 @@ function makeHistoryItem(entry) {
   const delBtn     = document.createElement("button");
   delBtn.className = "icon-btn del";
   delBtn.title     = "Remove entry";
-  delBtn.textContent = "✕";
+  delBtn.innerHTML = ICON_DELETE;
   delBtn.addEventListener("click", async () => {
     try {
       history = await api(`/api/history/${entry.id}`, { method: "DELETE" });
@@ -1681,10 +1702,14 @@ function renderReel() {
     return;
   }
 
+  // Always build a full-width preview bag (buildWeightedBag repeats entries
+  // as needed for small lists) and center on its middle tile, so the reel
+  // shows posters edge-to-edge at rest instead of starting on tile 0 with
+  // nothing but blank space to its left.
   const weights = computeWeights(wheelEntries);
-  const preview = buildWeightedBag(wheelEntries, weights, Math.min(12, wheelEntries.length * 2));
+  const preview = buildWeightedBag(wheelEntries, weights, 12);
   preview.forEach(entry => reelTrack.appendChild(makeReelTile(entry)));
-  centerReelOn(0, false);
+  centerReelOn(Math.floor(preview.length / 2), false);
 }
 
 window.addEventListener("resize", debounce(() => { if (!spinning) renderReel(); }, 150));
@@ -1731,20 +1756,32 @@ spinBtn.addEventListener("click", async () => {
   sequence.forEach(entry => reelTrack.appendChild(makeReelTile(entry)));
 
   // Snap the whole track off-screen to the right (no transition), then glide
-  // it leftward past every filler tile to land on the winner, centered.
+  // it leftward past every filler tile to land on the winner, centered. The
+  // sprocket-hole strip above/below gets the same reset-then-glide treatment
+  // via --sprocket-shift, so it reads as scrolling along with the posters.
   reelTrack.style.transition = "none";
   reelTrack.style.transform  = `translateX(${reelViewport.clientWidth}px)`;
+  reelViewport.classList.remove("spinning");
+  reelViewport.style.setProperty("--sprocket-shift", "0px");
   reelTrack.getBoundingClientRect(); // force reflow
   reelTrack.style.transition = "";
 
-  requestAnimationFrame(() => centerReelOn(winnerSeqIndex, true));
+  requestAnimationFrame(() => {
+    centerReelOn(winnerSeqIndex, true);
+    reelViewport.classList.add("spinning");
+    reelViewport.style.setProperty("--sprocket-shift", "-1200px");
+  });
 
   reelTrack.addEventListener("transitionend", async function onEnd() {
     reelTrack.removeEventListener("transitionend", onEnd);
     spinning = false;
     updateSpinBtn();
+    reelViewport.classList.remove("spinning");
 
-    resultText.textContent = (winner.type === "tv" ? "📺 " : "🎬 ") + winner.title;
+    resultText.textContent = "";
+    const resultIcon = document.createElement("span");
+    resultIcon.innerHTML = winner.type === "tv" ? ICON_TV : ICON_MOVIE;
+    resultText.append(resultIcon, " " + winner.title);
 
     try {
       const entry = await api("/api/history", {

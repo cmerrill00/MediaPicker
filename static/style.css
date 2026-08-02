@@ -1,16 +1,36 @@
-/* ══ Theme tokens (selectable via settings; default = Onyx) ══ */
+/* ══ Display font (self-hosted, no external requests — see fonts/) ══ */
 
-/* Base defaults = Onyx. Declared first and with :root (same specificity as the
-   [data-theme] selectors), so any theme block below overrides it via source
-   order. Do NOT combine :root with a theme selector mid-list — that would let
-   :root beat every theme declared before it. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  font-optical-sizing: auto;
+}
+
+/* ══ Theme tokens (selectable via settings; default = Carbon) ══ */
+
+/* Base defaults = Carbon. Declared first and with :root (same specificity as
+   the [data-theme] selectors), so any theme block below overrides it via
+   source order. Do NOT combine :root with a theme selector mid-list — that
+   would let :root beat every theme declared before it. */
 :root {
-  --bg: #0d0d0f; --surface: #18181b; --inset: #09090b;
-  --text: #ededed; --text-strong: #ffffff; --text-muted: #a1a1aa; --text-dim: #71717a;
-  --border: #2a2a2e; --border-strong: #3f3f46; --border-subtle: #1c1c1f;
-  --accent: #3b82f6; --accent-text: #ffffff;
-  --success: #22c55e; --success-dim: #14532d; --disabled-bg: #27272a;
-  --link: #60a5fa; --danger: #ef4444; --danger-border: #7f1d1d; --danger-bg: #2a1414;
+  --bg: #0a0a0a; --surface: #161616; --inset: #050505;
+  --text: #e8e8e8; --text-strong: #ffffff; --text-muted: #9a9a9a; --text-dim: #6b6b6b;
+  --border: #262626; --border-strong: #3a3a3a; --border-subtle: #1a1a1a;
+  --accent: #f59e0b; --accent-text: #0a0a0a;
+  --success: #4ade80; --success-dim: #1f3a24; --disabled-bg: #242424;
+  --link: #fbbf24; --danger: #f87171; --danger-border: #7a2f2f; --danger-bg: #2a1414;
+}
+
+[data-theme="marquee"] {
+  --bg: #151312; --surface: #211d1a; --inset: #0c0a09;
+  --text: #e8e1d6; --text-strong: #f4ecd8; --text-muted: #b3a99b; --text-dim: #7d7367;
+  --border: #33291f; --border-strong: #4a3c2b; --border-subtle: #241d16;
+  --accent: #f0a63a; --accent-text: #1c1207;
+  --success: #7fb069; --success-dim: #2a3a20; --disabled-bg: #2a241d;
+  --link: #f0a63a; --danger: #b3272c; --danger-border: #5c1518; --danger-bg: #2a1214;
 }
 
 [data-theme="midnight"] {
@@ -185,7 +205,14 @@ header {
   margin-bottom: 1rem;
 }
 
-header h1 { margin: 0; font-size: 1.6rem; }
+header h1 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 560;
+  font-size: 1.85rem;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+}
 
 .header-actions { display: flex; gap: 0.4rem; align-items: center; }
 
@@ -358,6 +385,8 @@ header h1 { margin: 0; font-size: 1.6rem; }
   cursor: pointer;
 }
 
+.chip svg, #result-text svg { margin-right: 0.3em; }
+
 .chip:hover { border-color: var(--text-dim); color: var(--text-strong); }
 .chip-active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
 
@@ -405,11 +434,17 @@ header h1 { margin: 0; font-size: 1.6rem; }
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  --sprocket-shift: 0px;
 }
 
 /* Film-strip sprocket-hole bands along the top and bottom edges — a small,
    subtle nod to the reel's theme. Punched via a repeating radial-gradient
-   mask rather than real holes, so it stays crisp at any zoom/theme. */
+   mask rather than real holes, so it stays crisp at any zoom/theme. The mask
+   scrolls via --sprocket-shift, which JS drives in lockstep with the poster
+   track's own transform while spinning, so the perforations appear to move
+   with the reel instead of sitting still above/below it. The scrolling
+   transition itself only exists while .spinning is applied, so resetting
+   the shift back to 0 between spins is instant, not an animated snap-back. */
 .reel-viewport::before,
 .reel-viewport::after {
   content: "";
@@ -425,8 +460,14 @@ header h1 { margin: 0; font-size: 1.6rem; }
   mask-size: 22.5px 100%;
   -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
-  -webkit-mask-position: 6px center;
-  mask-position: 6px center;
+  -webkit-mask-position: calc(6px + var(--sprocket-shift)) center;
+  mask-position: calc(6px + var(--sprocket-shift)) center;
+}
+
+.reel-viewport.spinning::before,
+.reel-viewport.spinning::after {
+  transition: -webkit-mask-position 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99),
+              mask-position 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
 }
 
 .reel-viewport::before { top: 0; }
@@ -509,8 +550,10 @@ header h1 { margin: 0; font-size: 1.6rem; }
   width: 100%;
   margin-top: 1.2rem;
   padding: 0.75rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   border: none;
   border-radius: 8px;
   background: var(--accent);
@@ -531,7 +574,12 @@ header h1 { margin: 0; font-size: 1.6rem; }
   text-align: center;
 }
 
-#result-text { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+#result-text {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 680;
+  color: var(--accent);
+}
 
 #mark-watched-btn {
   padding: 0.35rem 0.9rem;
@@ -549,13 +597,31 @@ header h1 { margin: 0; font-size: 1.6rem; }
 /* ── Section headers ── */
 
 .section-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.5rem;
+}
+
+.section-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: var(--border-subtle);
+  -webkit-mask-image: radial-gradient(circle, transparent 1.4px, #000 1.9px);
+  mask-image: radial-gradient(circle, transparent 1.4px, #000 1.9px);
+  -webkit-mask-size: 10px 100%;
+  mask-size: 10px 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 3px center;
+  mask-position: 3px center;
 }
 
 .section-header h2 { margin: 0; font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -933,6 +999,9 @@ header h1 { margin: 0; font-size: 1.6rem; }
 }
 
 .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   cursor: pointer;
@@ -940,6 +1009,7 @@ header h1 { margin: 0; font-size: 1.6rem; }
   padding: 0.1rem 0.2rem;
   line-height: 1;
   opacity: 0.7;
+  color: var(--accent);
 }
 
 .icon-btn:hover { opacity: 1; }

@@ -162,8 +162,8 @@ Requires a TMDB API key to be configured (see above) — that's what powers the 
 
 Each entry shows two icons on the right:
 
-- **✏️** — Opens an inline editor for all fields, including where-to-watch tags and list membership.
-- **✕** — Permanently removes the entry.
+- **clapperboard icon** — Opens an inline editor for all fields, including where-to-watch tags and list membership.
+- **X icon** — Permanently removes the entry.
 
 To refresh poster/genres/overview/rating/streaming providers from TMDB for every TMDB-linked title at once, use **🔄 Refresh All TMDB Data** in the **⚙** settings panel (see [Refreshing TMDB Data](#refreshing-tmdb-data) below).
 
@@ -175,9 +175,9 @@ TMDB's terms don't allow caching their data indefinitely, so titles added via TM
 
 Organize titles into named lists using the dropdown above the wheel. A title can belong to any number of lists at once (or none) — lists work like tags, not folders. Selecting a list narrows both the wheel and the title-management list to that list's members; choose **All Titles** to see everything again.
 
-- Click **📋** next to the dropdown to open **Manage Lists**, where you can create, rename, or delete lists.
+- Click the **ticket icon** next to the dropdown to open **Manage Lists**, where you can create, rename, or delete lists.
 - Deleting a list never deletes its titles — they're just no longer tagged with it (and remain visible under **All Titles**).
-- Assign a title to any number of lists via the **Lists** chips in the Add Title panel or the ✏️ inline editor.
+- Assign a title to any number of lists via the **Lists** chips in the Add Title panel or the clapperboard-icon inline editor.
 - Watch history and recency weighting are global — they apply the same regardless of which list is active.
 
 ### Filtering the Wheel
@@ -194,8 +194,8 @@ Every spin is logged with date and time. From the list you can:
 
 - Check the **checkbox** to mark an entry as watched. Confirmed entries are struck through and count toward the weighting system.
 - Use **Mark as Watched** below the spin result to confirm without scrolling.
-- Click the **✏️** icon next to the Watch History heading to log something you watched that wasn't picked by the wheel.
-- Click **✕** on any entry to remove it individually.
+- Click the **clapperboard icon** next to the Watch History heading to log something you watched that wasn't picked by the wheel.
+- Click the **X icon** on any entry to remove it individually.
 - Use **Clear History** in the ⚙ settings panel to wipe all history.
 
 ### Per-Entry Spin Weight
