@@ -9,16 +9,17 @@ A self-hosted web app that helps you decide what to watch. Add movies and TV sho
 - **Spinning wheel** — weighted random selection with proportional slice sizes
 - **TMDB search-as-you-type** — search for a title when adding it; poster, genres, release year, runtime, and known streaming providers are pulled in automatically
 - **Manual entry** — add anything TMDB doesn't have (or a personal file from your own media server) with the same form
+- **Import from Plex/Jellyfin** — connect a Plex and/or Jellyfin server and bulk-import your library, matched against TMDB, with a review screen before anything is added
 - **Movies & TV in one list** — type is just a filter, not a separate mode
+- **Multiple lists** — organize titles into named, many-to-many lists (e.g. "Kids", "My Library"); a title can belong to any number of lists, and the wheel and title list can be scoped to just one or show everything
 - **Genre & streaming filters** — filter chips for type (Movie/TV), genre (OR logic), and where-to-watch (OR logic)
 - **Where to watch** — streaming services pulled from TMDB's watch-provider data, plus freely-editable custom tags for personal media servers (Plex, Jellyfin, Emby, or anything else)
 - **Watch history** — every spin is logged with date and time; mark entries as watched
 - **Manually add history entries** — log something you watched that the wheel didn't pick, with any title and any date/time, so it counts toward weighting
 - **Recency weighting** — reduce the odds of recently watched titles appearing on the wheel
 - **Per-entry spin weight** — assign a custom weight percentage (1–999%) to make any title more or less likely
-- **Per-entry notes** — freeform notes on any title; icon turns gold when notes are saved
-- **Pause entries** — temporarily remove a title from the wheel without deleting it
 - **Inline editing** — edit any field directly in the title list without a separate screen
+- **Refresh TMDB data in bulk** — one settings-panel button re-fetches poster/genres/overview/rating/streaming providers for every TMDB-linked title
 - **Backup & restore** — export and import your full configuration, or your watch history, as JSON files
 - **Built-in defaults** — load a curated starter list of 24 movies and 16 TV shows across a range of genres
 - **Dark theme UI** — settings panel, help modal, and filter chips, with 10 selectable themes
@@ -145,15 +146,39 @@ If a title isn't in TMDB — or you want to add a personal file from your own me
 | Where to watch | Streaming services (from TMDB, or add your own — including Plex, Jellyfin, Emby, or any custom tag) |
 | Weight % | Relative spin probability (default 100) |
 
+### Importing from Plex/Jellyfin
+
+Open the **⚙** settings panel and, under **Media Servers**, enter your Plex server URL and [X-Plex-Token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/) and/or your Jellyfin server URL and an [API key](https://jellyfin.org/docs/general/server/api-keys/). Click **Test Connection** to verify, then **Save**.
+
+Once at least one is configured, click **⬇ Import Media** to:
+
+1. Pick the source (Plex or Jellyfin) — its collections (Plex library sections / Jellyfin libraries) load automatically, all checked by default. Uncheck any you don't want (e.g. skip "Kids" or only import "TV Shows"), then click **Fetch & Match**. This matches each item against TMDB — Plex and Jellyfin usually already know an item's TMDB id from their own metadata scan, so most titles match directly; anything without one falls back to a TMDB title search.
+2. Review the results — each title shows a poster, year, and a match badge (**✓ TMDB match**, checked by default; **≈ best guess**, unchecked by default since a title search can occasionally match the wrong thing entirely; or **✕ no match**). Titles already in your list are shown but unchecked so you don't get duplicates.
+3. Choose a destination list (or create a new one inline) and click **Import Selected**.
+
+Requires a TMDB API key to be configured (see above) — that's what powers the matching.
+
 ### Managing Your List
 
-Each entry shows a few icons on the right:
+Each entry shows two icons on the right:
 
-- **⏸** — Temporarily removes the entry from the wheel without deleting it. Paused entries appear dimmed; click **▶** to bring them back.
-- **📝** — Opens the notes panel. Icon turns gold when notes have been saved.
-- **✏️** — Opens an inline editor for all fields, including where-to-watch tags.
-- **🔄** *(titles added via TMDB search only)* — Re-fetches poster/genres/overview/rating/streaming providers from TMDB. Turns gold once the cached data is more than ~5 months old, as a nudge to refresh before it goes stale.
+- **✏️** — Opens an inline editor for all fields, including where-to-watch tags and list membership.
 - **✕** — Permanently removes the entry.
+
+To refresh poster/genres/overview/rating/streaming providers from TMDB for every TMDB-linked title at once, use **🔄 Refresh All TMDB Data** in the **⚙** settings panel (see [Refreshing TMDB Data](#refreshing-tmdb-data) below).
+
+### Refreshing TMDB Data
+
+TMDB's terms don't allow caching their data indefinitely, so titles added via TMDB search or Plex/Jellyfin import should be refreshed occasionally. In the **⚙** settings panel, under **TMDB API Key**, click **🔄 Refresh All TMDB Data** to re-fetch poster/genres/overview/rating/streaming providers for every TMDB-linked title in one action. A status line above the button shows how many titles are TMDB-linked and how many may be out of date (cached more than ~5 months ago).
+
+### Lists
+
+Organize titles into named lists using the dropdown above the wheel. A title can belong to any number of lists at once (or none) — lists work like tags, not folders. Selecting a list narrows both the wheel and the title-management list to that list's members; choose **All Titles** to see everything again.
+
+- Click **📋** next to the dropdown to open **Manage Lists**, where you can create, rename, or delete lists.
+- Deleting a list never deletes its titles — they're just no longer tagged with it (and remain visible under **All Titles**).
+- Assign a title to any number of lists via the **Lists** chips in the Add Title panel or the ✏️ inline editor.
+- Watch history and recency weighting are global — they apply the same regardless of which list is active.
 
 ### Filtering the Wheel
 
@@ -190,12 +215,12 @@ All options are in the **⚙** settings panel under *Backup & Restore*:
 
 | Option | Description |
 |---|---|
-| **Export Config** | Downloads `watch-wheel-config.json` with your title list plus settings. History is not included, and your TMDB API key (if saved via the app) is redacted rather than exported. |
-| **Import Config** | Loads a previously exported config file, replacing your current list and settings. |
+| **Export Config** | Downloads `watch-wheel-config.json` with your title list, lists, and settings. History is not included, and your TMDB/Plex/Jellyfin credentials (if saved via the app) are redacted rather than exported. |
+| **Import Config** | Loads a previously exported config file, replacing your current list, lists, and settings. |
 | **Export History** | Downloads `watch-wheel-history.json` with your full watch history. |
 | **Import History** | Loads a previously exported history file, replacing your current watch history. |
-| **Load Defaults** | Replaces your list with a curated starter set: 24 movies and 16 TV shows. |
-| **Clear Config** | Wipes all titles and resets settings. Offers a backup download before clearing. |
+| **Load Defaults** | Replaces your list with a curated starter set: 24 movies and 16 TV shows, under a single "Starter Titles" list. |
+| **Clear Config** | Wipes all titles, lists, and resets settings. Offers a backup download before clearing. |
 | **Clear History** | Removes all watch history. Titles and settings are not affected. |
 
 ---
@@ -207,8 +232,9 @@ All data is stored as plain JSON files:
 | File | Contents |
 |---|---|
 | `data/entries.json` | All movie/TV entries |
+| `data/lists.json` | Your named lists (`{id, name}`) used to organize entries |
 | `data/history.json` | Watch history log |
-| `data/settings.json` | Weighting preferences, and your TMDB API key if you saved it via the app |
+| `data/settings.json` | Weighting preferences, and your TMDB/Plex/Jellyfin credentials if you saved them via the app |
 
 When running via Docker, these files live inside the `watch-wheel-data` named volume.
 
@@ -216,7 +242,7 @@ When running via Docker, these files live inside the `watch-wheel-data` named vo
 
 ## Default Content
 
-**24 movies** and **16 TV shows**, spanning drama, comedy, sci-fi, horror, animation, and more. Each entry includes real TMDB data — poster, overview, genres, runtime, rating, and a snapshot of streaming providers — fetched via the TMDB API and baked into `default_config.json`. Streaming providers are a point-in-time snapshot for the `US` region and may drift out of date (see `TODO.md`).
+**24 movies** and **16 TV shows**, spanning drama, comedy, sci-fi, horror, animation, and more, all under a single "Starter Titles" list. Each entry includes real TMDB data — poster, overview, genres, runtime, rating, and a snapshot of streaming providers — fetched via the TMDB API and baked into `default_config.json`. Streaming providers are a point-in-time snapshot for the `US` region and may drift out of date (see `TODO.md`).
 
 ---
 

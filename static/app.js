@@ -45,17 +45,13 @@ const markWatchedBtn      = document.getElementById("mark-watched-btn");
 const helpToggle          = document.getElementById("help-toggle");
 const helpModal           = document.getElementById("help-modal");
 const helpCloseBtn        = document.getElementById("help-close-btn");
-const notesModal          = document.getElementById("notes-modal");
-const notesModalTitle     = document.getElementById("notes-modal-title");
-const notesTextarea       = document.getElementById("notes-textarea");
-const notesSaveBtn        = document.getElementById("notes-save-btn");
-const notesCancelBtn      = document.getElementById("notes-cancel-btn");
-const notesCloseBtn       = document.getElementById("notes-close-btn");
 const addToggleBtn        = document.getElementById("add-toggle-btn");
 const addEntryPanel       = document.getElementById("add-entry-panel");
 const addBtn              = document.getElementById("add-btn");
 const addCancelBtn        = document.getElementById("add-cancel-btn");
 const entryListEl         = document.getElementById("entry-list");
+const entrySearchInput    = document.getElementById("entry-search-input");
+const entrySearchCount    = document.getElementById("entry-search-count");
 const historyListEl       = document.getElementById("history-list");
 const addHistoryToggleBtn     = document.getElementById("add-history-toggle-btn");
 const addHistoryModal         = document.getElementById("add-history-modal");
@@ -65,6 +61,15 @@ const addHistorySaveBtn       = document.getElementById("add-history-save-btn");
 const addHistoryEntrySelect   = document.getElementById("add-history-entry-select");
 const addHistoryDatetimeInput = document.getElementById("add-history-datetime-input");
 const filterChipsEl       = document.getElementById("filter-chips");
+const listSelectEl        = document.getElementById("list-select");
+const manageListsBtn      = document.getElementById("manage-lists-btn");
+const listsModal          = document.getElementById("lists-modal");
+const listsCloseBtn       = document.getElementById("lists-close-btn");
+const listsDoneBtn        = document.getElementById("lists-done-btn");
+const listsManageListEl   = document.getElementById("lists-manage-list");
+const newListNameInput    = document.getElementById("new-list-name-input");
+const newListAddBtn       = document.getElementById("new-list-add-btn");
+const addListsMount       = document.getElementById("add-lists-mount");
 const settingsToggle      = document.getElementById("settings-toggle");
 const settingsPanel       = document.getElementById("settings-panel");
 const weightingEnabledEl  = document.getElementById("weighting-enabled");
@@ -76,6 +81,44 @@ const tmdbKeyStatus       = document.getElementById("tmdb-key-status");
 const tmdbKeyInput        = document.getElementById("tmdb-key-input");
 const tmdbKeySaveBtn      = document.getElementById("tmdb-key-save-btn");
 const tmdbKeyRemoveBtn    = document.getElementById("tmdb-key-remove-btn");
+const refreshAllBtn       = document.getElementById("refresh-all-btn");
+const refreshAllStatus    = document.getElementById("refresh-all-status");
+
+// Media servers (settings panel)
+const plexStatus          = document.getElementById("plex-status");
+const plexUrlInput        = document.getElementById("plex-url-input");
+const plexTokenInput      = document.getElementById("plex-token-input");
+const plexTestBtn         = document.getElementById("plex-test-btn");
+const plexSaveBtn         = document.getElementById("plex-save-btn");
+const plexRemoveBtn       = document.getElementById("plex-remove-btn");
+const jellyfinStatus      = document.getElementById("jellyfin-status");
+const jellyfinUrlInput    = document.getElementById("jellyfin-url-input");
+const jellyfinKeyInput    = document.getElementById("jellyfin-key-input");
+const jellyfinTestBtn     = document.getElementById("jellyfin-test-btn");
+const jellyfinSaveBtn     = document.getElementById("jellyfin-save-btn");
+const jellyfinRemoveBtn   = document.getElementById("jellyfin-remove-btn");
+const importMediaBtn      = document.getElementById("import-media-btn");
+
+// Import media modal
+const importModal              = document.getElementById("import-modal");
+const importCloseBtn           = document.getElementById("import-close-btn");
+const importSourceStep         = document.getElementById("import-source-step");
+const importSourcePlexBtn      = document.getElementById("import-source-plex-btn");
+const importSourceJellyfinBtn  = document.getElementById("import-source-jellyfin-btn");
+const importFetchBtn           = document.getElementById("import-fetch-btn");
+const importLibraryListEl      = document.getElementById("import-library-list");
+const importFetchStatus        = document.getElementById("import-fetch-status");
+const importReviewStep         = document.getElementById("import-review-step");
+const importListSelect         = document.getElementById("import-list-select");
+const importNewListRow         = document.getElementById("import-new-list-row");
+const importNewListInput       = document.getElementById("import-new-list-input");
+const importNewListCreateBtn   = document.getElementById("import-new-list-create-btn");
+const importSelectAllBtn       = document.getElementById("import-select-all-btn");
+const importSelectNoneBtn      = document.getElementById("import-select-none-btn");
+const importSummary            = document.getElementById("import-summary");
+const importCandidateListEl    = document.getElementById("import-candidate-list");
+const importCommitBtn          = document.getElementById("import-commit-btn");
+const importCancelBtn          = document.getElementById("import-cancel-btn");
 
 // Add-title panel
 const addSearchSection    = document.getElementById("add-search-section");
@@ -102,6 +145,9 @@ const addWtwMount         = document.getElementById("add-wtw-mount");
 let entries          = [];
 let history           = [];
 let settings          = { weightingEnabled: false, reductionPercent: 50, withinDays: 7 };
+let lists             = [];
+let activeListId      = null;   // null = "All Titles"
+let addListEditor     = null;   // { getList(), setList() } for the add-panel list-membership editor
 
 let activeType        = null;   // null | "movie" | "tv"
 let activeGenres      = new Set();
@@ -114,6 +160,10 @@ let lastPickEntry    = null;
 let searchType       = "movie";   // type currently being searched for in the add panel
 let addSelectedTmdb  = null;      // the TMDB result object chosen (or null for manual entry)
 let addWtwEditor     = null;      // { getList(), setList() } for the current add-panel wtw editor
+
+let importSource     = "plex";    // "plex" | "jellyfin" -- which source the import modal is fetching from
+let importCandidates = [];        // [{ ...candidate from /api/import/preview, selected: bool }]
+let importLibraries  = [];        // [{ id, name, type }] -- collections/sections for the current source
 
 // ── API helper ────────────────────────────────────────────────────────────────
 
@@ -134,12 +184,21 @@ async function api(path, opts = {}) {
 // ── Init ──────────────────────────────────────────────────────────────────────
 
 async function init() {
-  [entries, history, settings] = await Promise.all([
+  [entries, history, settings, lists] = await Promise.all([
     api("/api/entries"),
     api("/api/history"),
     api("/api/settings"),
+    api("/api/lists"),
   ]);
+
+  try { activeListId = localStorage.getItem("watchWheelActiveListId") || null; } catch (e) { activeListId = null; }
+  if (activeListId && !lists.some(l => l.id === activeListId)) {
+    activeListId = null;
+    try { localStorage.removeItem("watchWheelActiveListId"); } catch (e) {}
+  }
+
   applySettingsToPanel();
+  renderListSelect();
   render();
 }
 
@@ -151,6 +210,7 @@ function applySettingsToPanel() {
   withinDaysEl.value         = settings.withinDays;
   weightingOptionsEl.classList.toggle("hidden", !settings.weightingEnabled);
   updateTmdbKeyStatus();
+  updateMediaServerStatus();
 }
 
 function updateTmdbKeyStatus() {
@@ -180,6 +240,112 @@ if (themeSelect) {
     document.documentElement.dataset.theme = themeSelect.value;
     try { localStorage.setItem("watchWheelTheme", themeSelect.value); } catch (e) {}
   });
+}
+
+// ── Lists ─────────────────────────────────────────────────────────────────────
+
+function renderListSelect() {
+  listSelectEl.innerHTML = "";
+  listSelectEl.append(new Option("All Titles", ""));
+  for (const l of lists) listSelectEl.append(new Option(l.name, l.id));
+  listSelectEl.value = activeListId || "";
+}
+
+listSelectEl.addEventListener("change", () => {
+  activeListId = listSelectEl.value || null;
+  try {
+    if (activeListId) localStorage.setItem("watchWheelActiveListId", activeListId);
+    else localStorage.removeItem("watchWheelActiveListId");
+  } catch (e) {}
+  render();
+});
+
+function openListsModal() {
+  renderListsManageUI();
+  listsModal.classList.remove("hidden");
+  newListNameInput.focus();
+}
+function closeListsModal() { listsModal.classList.add("hidden"); }
+
+manageListsBtn.addEventListener("click", openListsModal);
+listsCloseBtn.addEventListener("click", closeListsModal);
+listsDoneBtn.addEventListener("click", closeListsModal);
+listsModal.addEventListener("click", e => { if (e.target === listsModal) closeListsModal(); });
+
+function renderListsManageUI() {
+  listsManageListEl.innerHTML = "";
+  if (lists.length === 0) {
+    listsManageListEl.innerHTML = '<li class="empty-msg">No lists yet. Add one below.</li>';
+    return;
+  }
+  for (const l of lists) listsManageListEl.appendChild(makeListManageItem(l));
+}
+
+function makeListManageItem(l) {
+  const li = document.createElement("li");
+  li.className = "list-manage-item";
+
+  const nameInput = document.createElement("input");
+  nameInput.type      = "text";
+  nameInput.value     = l.name;
+  nameInput.maxLength = 40;
+  nameInput.className = "edit-input";
+  nameInput.addEventListener("keydown", e => { if (e.key === "Enter") nameInput.blur(); });
+  nameInput.addEventListener("blur", () => {
+    const newName = nameInput.value.trim();
+    if (newName && newName !== l.name) renameList(l.id, newName);
+    else nameInput.value = l.name;
+  });
+
+  const delBtn = document.createElement("button");
+  delBtn.className   = "icon-btn del";
+  delBtn.title       = "Delete list";
+  delBtn.textContent = "✕";
+  delBtn.addEventListener("click", () => deleteList(l.id));
+
+  li.append(nameInput, delBtn);
+  return li;
+}
+
+newListAddBtn.addEventListener("click", async () => {
+  const name = newListNameInput.value.trim();
+  if (!name) return;
+  try {
+    lists = await api("/api/lists", { method: "POST", body: { name } });
+    newListNameInput.value = "";
+    renderListSelect();
+    renderListsManageUI();
+  } catch (e) { alert(e.message); }
+});
+newListNameInput.addEventListener("keydown", e => { if (e.key === "Enter") newListAddBtn.click(); });
+
+async function renameList(listId, newName) {
+  try {
+    const updated = await api(`/api/lists/${listId}`, { method: "PUT", body: { name: newName } });
+    const idx = lists.findIndex(l => l.id === updated.id);
+    if (idx !== -1) lists[idx] = updated;
+    renderListSelect();
+    renderListsManageUI();
+    renderEntryList();
+  } catch (e) { alert(e.message); }
+}
+
+async function deleteList(listId) {
+  const l = lists.find(x => x.id === listId);
+  if (!l) return;
+  if (!confirm(`Delete the list "${l.name}"?\n\nTitles in it will not be deleted — only removed from this list.`)) return;
+  try {
+    const result = await api(`/api/lists/${listId}`, { method: "DELETE" });
+    lists   = result.lists;
+    entries = result.entries;
+    if (activeListId === listId) {
+      activeListId = null;
+      try { localStorage.removeItem("watchWheelActiveListId"); } catch (e) {}
+    }
+    renderListSelect();
+    renderListsManageUI();
+    render();
+  } catch (e) { alert(e.message); }
 }
 
 weightingEnabledEl.addEventListener("change", () => {
@@ -219,52 +385,379 @@ tmdbKeyRemoveBtn.addEventListener("click", async () => {
   } catch (e) { alert(e.message); }
 });
 
+// ── Refresh all TMDB data ─────────────────────────────────────────────────────
+
+function updateRefreshAllStatus() {
+  const withTmdb = entries.filter(e => e.tmdbId);
+  if (withTmdb.length === 0) {
+    refreshAllStatus.textContent = "No TMDB-linked titles yet.";
+    return;
+  }
+  const stale = withTmdb.filter(isTmdbDataStale);
+  refreshAllStatus.textContent = stale.length > 0
+    ? `${stale.length} of ${withTmdb.length} TMDB-linked titles may be out of date.`
+    : `${withTmdb.length} TMDB-linked title${withTmdb.length === 1 ? "" : "s"}, all up to date.`;
+}
+
+refreshAllBtn.addEventListener("click", async () => {
+  const targets = entries.filter(e => e.tmdbId);
+  if (targets.length === 0) {
+    refreshAllStatus.textContent = "No TMDB-linked titles to refresh.";
+    return;
+  }
+  refreshAllBtn.disabled = true;
+  let done = 0, failed = 0;
+  for (const entry of targets) {
+    refreshAllStatus.textContent = `Refreshing ${done + failed + 1} of ${targets.length}…`;
+    try {
+      const updated = await refreshSingleEntryFromTmdb(entry);
+      const idx = entries.findIndex(e => e.id === updated.id);
+      if (idx !== -1) entries[idx] = updated;
+      done++;
+    } catch (e) {
+      failed++;
+    }
+  }
+  refreshAllStatus.textContent = failed > 0
+    ? `Refreshed ${done} of ${targets.length} (${failed} failed).`
+    : `Refreshed ${done} title${done === 1 ? "" : "s"}.`;
+  refreshAllBtn.disabled = false;
+  renderEntryList();
+});
+
+// ── Media servers (Plex / Jellyfin) ──────────────────────────────────────────
+
+function updateMediaServerStatus() {
+  plexUrlInput.value   = settings.plexUrl || "";
+  plexTokenInput.value = "";
+  plexStatus.textContent = settings.plexConfigured ? "✓ Connected" : "Not configured";
+  plexRemoveBtn.classList.toggle("hidden", !settings.plexConfigured);
+
+  jellyfinUrlInput.value = settings.jellyfinUrl || "";
+  jellyfinKeyInput.value = "";
+  jellyfinStatus.textContent = settings.jellyfinConfigured ? "✓ Connected" : "Not configured";
+  jellyfinRemoveBtn.classList.toggle("hidden", !settings.jellyfinConfigured);
+
+  importMediaBtn.classList.toggle("hidden", !(settings.plexConfigured || settings.jellyfinConfigured));
+}
+
+async function testMediaServer(source, url, token, testBtn, formatSuccess) {
+  if (!url || !token) { alert("Enter both a URL and a token/key first."); return; }
+  testBtn.disabled = true;
+  const original = testBtn.textContent;
+  testBtn.textContent = "Testing…";
+  try {
+    const result = await api("/api/media-servers/test", { method: "POST", body: { source, url, token } });
+    alert(formatSuccess(result));
+  } catch (e) {
+    alert(`Test failed: ${e.message}`);
+  } finally {
+    testBtn.disabled = false;
+    testBtn.textContent = original;
+  }
+}
+
+plexTestBtn.addEventListener("click", () => testMediaServer(
+  "plex", plexUrlInput.value.trim(), plexTokenInput.value.trim(), plexTestBtn,
+  r => `Connected! Libraries found: ${(r.libraries || []).join(", ") || "(none)"}`
+));
+
+jellyfinTestBtn.addEventListener("click", () => testMediaServer(
+  "jellyfin", jellyfinUrlInput.value.trim(), jellyfinKeyInput.value.trim(), jellyfinTestBtn,
+  r => `Connected to ${r.serverName || "Jellyfin server"}!`
+));
+
+plexSaveBtn.addEventListener("click", async () => {
+  const url = plexUrlInput.value.trim();
+  if (!url) { alert("Enter a Plex server URL."); return; }
+  const body = { plexUrl: url };
+  const token = plexTokenInput.value.trim();
+  if (token) body.plexToken = token;
+  try {
+    settings = await api("/api/settings", { method: "PUT", body });
+    updateMediaServerStatus();
+  } catch (e) { alert(e.message); }
+});
+
+plexRemoveBtn.addEventListener("click", async () => {
+  if (!confirm("Remove the saved Plex connection?")) return;
+  try {
+    settings = await api("/api/settings", { method: "PUT", body: { plexUrl: "", plexToken: "" } });
+    updateMediaServerStatus();
+  } catch (e) { alert(e.message); }
+});
+
+jellyfinSaveBtn.addEventListener("click", async () => {
+  const url = jellyfinUrlInput.value.trim();
+  if (!url) { alert("Enter a Jellyfin server URL."); return; }
+  const body = { jellyfinUrl: url };
+  const token = jellyfinKeyInput.value.trim();
+  if (token) body.jellyfinApiKey = token;
+  try {
+    settings = await api("/api/settings", { method: "PUT", body });
+    updateMediaServerStatus();
+  } catch (e) { alert(e.message); }
+});
+
+jellyfinRemoveBtn.addEventListener("click", async () => {
+  if (!confirm("Remove the saved Jellyfin connection?")) return;
+  try {
+    settings = await api("/api/settings", { method: "PUT", body: { jellyfinUrl: "", jellyfinApiKey: "" } });
+    updateMediaServerStatus();
+  } catch (e) { alert(e.message); }
+});
+
+// ── Import media modal ───────────────────────────────────────────────────────
+
+function setImportSource(source) {
+  importSource = source;
+  importSourcePlexBtn.classList.toggle("mode-btn-active", source === "plex");
+  importSourceJellyfinBtn.classList.toggle("mode-btn-active", source === "jellyfin");
+  loadImportLibraries(source);
+}
+
+importSourcePlexBtn.addEventListener("click", () => setImportSource("plex"));
+importSourceJellyfinBtn.addEventListener("click", () => setImportSource("jellyfin"));
+
+async function loadImportLibraries(source) {
+  importLibraries = [];
+  importFetchBtn.disabled = true;
+  importLibraryListEl.innerHTML = '<li class="empty-msg">Loading collections…</li>';
+  try {
+    importLibraries = await api("/api/media-servers/libraries", { method: "POST", body: { source } });
+    renderImportLibraryList();
+    importFetchBtn.disabled = importLibraries.length === 0;
+  } catch (e) {
+    importLibraryListEl.innerHTML = `<li class="empty-msg">Could not load collections: ${e.message}</li>`;
+  }
+}
+
+const LIBRARY_TYPE_LABELS = { movie: "Movies", tv: "TV", mixed: "Mixed" };
+
+function renderImportLibraryList() {
+  importLibraryListEl.innerHTML = "";
+  if (importLibraries.length === 0) {
+    importLibraryListEl.innerHTML = '<li class="empty-msg">No collections found.</li>';
+    return;
+  }
+  for (const lib of importLibraries) {
+    const li = document.createElement("li");
+    li.className = "list-manage-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = true;
+    checkbox.dataset.libId = lib.id;
+
+    const label = document.createElement("span");
+    label.style.flex = "1";
+    label.textContent = lib.name;
+
+    const typeBadge = document.createElement("span");
+    typeBadge.className = "cat-badge";
+    typeBadge.textContent = LIBRARY_TYPE_LABELS[lib.type] || lib.type;
+
+    li.append(checkbox, label, typeBadge);
+    importLibraryListEl.appendChild(li);
+  }
+}
+
+function getSelectedLibraryIds() {
+  return [...importLibraryListEl.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.dataset.libId);
+}
+
+function openImportModal() {
+  importCandidates = [];
+  importSourceStep.classList.remove("hidden");
+  importReviewStep.classList.add("hidden");
+  importCommitBtn.classList.add("hidden");
+  importFetchStatus.classList.add("hidden");
+  importSourcePlexBtn.disabled     = !settings.plexConfigured;
+  importSourceJellyfinBtn.disabled = !settings.jellyfinConfigured;
+  setImportSource(settings.plexConfigured ? "plex" : "jellyfin");
+  importModal.classList.remove("hidden");
+}
+function closeImportModal() { importModal.classList.add("hidden"); }
+
+importMediaBtn.addEventListener("click", openImportModal);
+importCloseBtn.addEventListener("click", closeImportModal);
+importCancelBtn.addEventListener("click", closeImportModal);
+importModal.addEventListener("click", e => { if (e.target === importModal) closeImportModal(); });
+
+importFetchBtn.addEventListener("click", async () => {
+  const libraryIds = getSelectedLibraryIds();
+  if (libraryIds.length === 0) { alert("Select at least one collection."); return; }
+  importFetchBtn.disabled = true;
+  importFetchStatus.textContent = "Fetching and matching titles… this can take a minute for large libraries.";
+  importFetchStatus.classList.remove("hidden");
+  try {
+    const candidates = await api("/api/import/preview", {
+      method: "POST",
+      body: { source: importSource, libraries: libraryIds },
+    });
+    importCandidates = candidates.map(c => ({
+      ...c,
+      // Only pre-check high-confidence exact matches -- "best guess" search
+      // fallbacks can be badly wrong (e.g. an untagged home video matching an
+      // unrelated obscure TMDB title by name alone), so make the user
+      // actively confirm those rather than accidentally importing garbage.
+      selected: c.matchConfidence === "exact" && !c.alreadyExists,
+    }));
+    renderImportListSelect();
+    renderImportCandidates();
+    importSourceStep.classList.add("hidden");
+    importReviewStep.classList.remove("hidden");
+    importCommitBtn.classList.remove("hidden");
+  } catch (e) {
+    importFetchStatus.textContent = `Fetch failed: ${e.message}`;
+    importFetchBtn.disabled = false;
+  }
+});
+
+function syncImportNewListRow() {
+  importNewListRow.classList.toggle("hidden", importListSelect.value !== "__new__");
+}
+
+function renderImportListSelect() {
+  importListSelect.innerHTML = "";
+  for (const l of lists) importListSelect.append(new Option(l.name, l.id));
+  importListSelect.append(new Option("+ New List…", "__new__"));
+  if (lists.length > 0) importListSelect.value = lists[0].id;
+  // The select's value is already "__new__" by default when it's the only
+  // option (no lists exist yet) -- that doesn't fire a "change" event, so
+  // the reveal has to be synced explicitly here too, not just on change.
+  syncImportNewListRow();
+}
+
+importListSelect.addEventListener("change", syncImportNewListRow);
+
+importNewListCreateBtn.addEventListener("click", async () => {
+  const name = importNewListInput.value.trim();
+  if (!name) return;
+  try {
+    lists = await api("/api/lists", { method: "POST", body: { name } });
+    renderListSelect();
+    renderImportListSelect();
+    const created = lists.find(l => l.name === name);
+    if (created) importListSelect.value = created.id;
+    importNewListRow.classList.add("hidden");
+    importNewListInput.value = "";
+  } catch (e) { alert(e.message); }
+});
+importNewListInput.addEventListener("keydown", e => { if (e.key === "Enter") importNewListCreateBtn.click(); });
+
+function updateImportSummary() {
+  const selectedCount = importCandidates.filter(c => c.selected).length;
+  importSummary.textContent = `${selectedCount} of ${importCandidates.length} selected`;
+}
+
+function renderImportCandidates() {
+  importCandidateListEl.innerHTML = "";
+  if (importCandidates.length === 0) {
+    importCandidateListEl.innerHTML = '<li class="empty-msg">No titles found.</li>';
+    updateImportSummary();
+    return;
+  }
+  importCandidates.forEach((c, idx) => importCandidateListEl.appendChild(makeImportCandidateItem(c, idx)));
+  updateImportSummary();
+}
+
+const MATCH_BADGE_LABELS = { exact: "✓ TMDB match", search: "≈ best guess", none: "✕ no match" };
+
+function makeImportCandidateItem(candidate, idx) {
+  const li = document.createElement("li");
+  li.className = "import-candidate-item";
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = candidate.selected;
+  checkbox.addEventListener("change", () => {
+    importCandidates[idx].selected = checkbox.checked;
+    updateImportSummary();
+  });
+
+  const poster = makePosterEl(
+    { posterPath: candidate.posterPath, type: candidate.type },
+    "import-candidate-poster", "import-candidate-poster-placeholder"
+  );
+
+  const title = document.createElement("span");
+  title.className = "import-candidate-title";
+  title.textContent = candidate.title || candidate.sourceTitle;
+
+  const displayYear = candidate.releaseYear || candidate.sourceYear;
+  const year = document.createElement("span");
+  year.className   = "year-badge";
+  year.textContent = displayYear || "";
+  year.hidden      = !displayYear;
+
+  const badge = document.createElement("span");
+  badge.className   = "match-badge match-" + candidate.matchConfidence;
+  badge.textContent = MATCH_BADGE_LABELS[candidate.matchConfidence] || "";
+
+  li.append(checkbox, poster, title, year, badge);
+
+  if (candidate.alreadyExists) {
+    const already = document.createElement("span");
+    already.className   = "cat-badge";
+    already.textContent = "already in list";
+    li.appendChild(already);
+  }
+
+  return li;
+}
+
+importSelectAllBtn.addEventListener("click", () => {
+  importCandidates.forEach(c => c.selected = true);
+  renderImportCandidates();
+});
+importSelectNoneBtn.addEventListener("click", () => {
+  importCandidates.forEach(c => c.selected = false);
+  renderImportCandidates();
+});
+
+importCommitBtn.addEventListener("click", async () => {
+  const selected = importCandidates.filter(c => c.selected);
+  if (selected.length === 0) { alert("Select at least one title to import."); return; }
+  const listId = importListSelect.value;
+  if (!listId || listId === "__new__") { alert("Choose or create a destination list first."); return; }
+
+  importCommitBtn.disabled = true;
+  try {
+    const items = selected.map(c => ({
+      type:           c.type,
+      tmdbId:         c.tmdbId,
+      title:          c.title || c.sourceTitle,
+      posterPath:     c.posterPath,
+      overview:       c.overview,
+      releaseYear:    c.releaseYear,
+      runtimeMinutes: c.runtimeMinutes,
+      genres:         c.genres,
+      voteAverage:    c.voteAverage,
+      whereToWatch:   c.whereToWatch,
+    }));
+    entries = await api("/api/import/commit", { method: "POST", body: { items, listIds: [listId] } });
+    closeImportModal();
+    render();
+  } catch (e) {
+    alert(`Import failed: ${e.message}`);
+  } finally {
+    importCommitBtn.disabled = false;
+  }
+});
+
 // ── Help modal ────────────────────────────────────────────────────────────────
 
 helpToggle.addEventListener("click", () => helpModal.classList.toggle("hidden"));
 helpCloseBtn.addEventListener("click", () => helpModal.classList.add("hidden"));
 helpModal.addEventListener("click", e => { if (e.target === helpModal) helpModal.classList.add("hidden"); });
 
-// ── Notes modal ──────────────────────────────────────────────────────────────
-
-let currentNotesEntry = null;
-
-function openNotesModal(entry) {
-  currentNotesEntry = entry;
-  notesModalTitle.textContent = entry.title;
-  notesTextarea.value = entry.notes || "";
-  notesModal.classList.remove("hidden");
-  notesTextarea.focus();
-}
-
-function closeNotesModal() {
-  notesModal.classList.add("hidden");
-  currentNotesEntry = null;
-}
-
-notesSaveBtn.addEventListener("click", async () => {
-  if (!currentNotesEntry) return;
-  try {
-    const updated = await api(`/api/entries/${currentNotesEntry.id}`, {
-      method: "PUT",
-      body: { notes: notesTextarea.value },
-    });
-    const idx = entries.findIndex(e => e.id === updated.id);
-    if (idx !== -1) entries[idx] = updated;
-    closeNotesModal();
-    renderEntryList();
-  } catch (e) { alert(e.message); }
-});
-
-notesCancelBtn.addEventListener("click", closeNotesModal);
-notesCloseBtn.addEventListener("click", closeNotesModal);
-notesModal.addEventListener("click", e => { if (e.target === notesModal) closeNotesModal(); });
-
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
-    closeNotesModal();
     helpModal.classList.add("hidden");
     document.getElementById("add-history-modal").classList.add("hidden");
+    closeListsModal();
+    closeImportModal();
   }
 });
 
@@ -276,11 +769,13 @@ function render() {
   renderHistory();
   renderReel();
   updateSpinBtn();
+  updateRefreshAllStatus();
 }
 
 function getFilteredEntries() {
-  let result = entries.filter(e => !e.disabled);
+  let result = entries;
 
+  if (activeListId) result = result.filter(e => (e.listIds || []).includes(activeListId));
   if (activeType) result = result.filter(e => e.type === activeType);
   if (activeGenres.size > 0)
     result = result.filter(e => (e.genres || []).some(g => activeGenres.has(g)));
@@ -309,7 +804,8 @@ function renderFilters() {
     activeType = activeType === "tv" ? null : "tv"; renderFilters(); renderReel(); updateSpinBtn();
   }));
 
-  const typeScoped = entries.filter(e => !activeType || e.type === activeType);
+  const listScoped = activeListId ? entries.filter(e => (e.listIds || []).includes(activeListId)) : entries;
+  const typeScoped = listScoped.filter(e => !activeType || e.type === activeType);
   const genres    = [...new Set(typeScoped.flatMap(e => e.genres || []))].sort();
   const providers = [...new Set(typeScoped.flatMap(e => (e.whereToWatch || []).map(w => w.name)))].sort();
   const hasMoreFilters = genres.length > 0 || providers.length > 0;
@@ -460,15 +956,73 @@ function createWtwEditor(initialList) {
   };
 }
 
+// ── List-membership editor (shared by add panel & inline edit) ──────────────
+// Lists are many-to-many "tags," not folders — this lets a title be toggled
+// into any number of the lists that currently exist.
+
+function createListMembershipEditor(initialListIds) {
+  let selected = new Set(initialListIds || []);
+
+  const root = document.createElement("div");
+  root.className = "list-membership-editor";
+
+  function renderInner() {
+    root.innerHTML = "";
+    if (lists.length === 0) {
+      const msg = document.createElement("p");
+      msg.className = "list-membership-empty";
+      msg.textContent = "No lists yet — create one from 📋 above the wheel.";
+      root.appendChild(msg);
+      return;
+    }
+    for (const l of lists) {
+      const chip = document.createElement("button");
+      chip.type      = "button";
+      chip.className = "chip" + (selected.has(l.id) ? " chip-active" : "");
+      chip.textContent = l.name;
+      chip.addEventListener("click", () => {
+        if (selected.has(l.id)) selected.delete(l.id); else selected.add(l.id);
+        renderInner();
+      });
+      root.appendChild(chip);
+    }
+  }
+
+  renderInner();
+
+  return {
+    el: root,
+    getList: () => [...selected],
+    setList: (ids) => { selected = new Set(ids || []); renderInner(); },
+  };
+}
+
 // ── Entry list ────────────────────────────────────────────────────────────────
+
+let entrySearchQuery = "";
+
+entrySearchInput.addEventListener("input", () => {
+  entrySearchQuery = entrySearchInput.value.trim().toLowerCase();
+  renderEntryList();
+});
 
 function renderEntryList() {
   entryListEl.innerHTML = "";
-  if (entries.length === 0) {
-    entryListEl.innerHTML = '<li class="empty-msg">No titles yet. Add some above!</li>';
+  let scoped = activeListId ? entries.filter(e => (e.listIds || []).includes(activeListId)) : entries;
+  const preSearchCount = scoped.length;
+  if (entrySearchQuery) scoped = scoped.filter(e => e.title.toLowerCase().includes(entrySearchQuery));
+
+  entrySearchCount.textContent = entrySearchQuery ? `${scoped.length} of ${preSearchCount}` : "";
+
+  if (scoped.length === 0) {
+    entryListEl.innerHTML = entrySearchQuery
+      ? '<li class="empty-msg">No titles match your search.</li>'
+      : activeListId
+        ? '<li class="empty-msg">No titles in this list yet.</li>'
+        : '<li class="empty-msg">No titles yet. Add some above!</li>';
     return;
   }
-  for (const entry of entries) entryListEl.appendChild(makeEntryItem(entry));
+  for (const entry of scoped) entryListEl.appendChild(makeEntryItem(entry));
 }
 
 function makePosterEl(entry, className, placeholderClassName) {
@@ -488,7 +1042,6 @@ function makePosterEl(entry, className, placeholderClassName) {
 
 function makeEntryItem(entry) {
   const li = document.createElement("li");
-  li.classList.toggle("entry-disabled", !!entry.disabled);
 
   const poster = makePosterEl(entry, "entry-poster", "entry-poster-placeholder");
 
@@ -506,27 +1059,19 @@ function makeEntryItem(entry) {
   yearBadge.textContent = entry.releaseYear || "";
   yearBadge.hidden      = !entry.releaseYear;
 
-  const pauseBtn = document.createElement("button");
-  pauseBtn.className   = "icon-btn pause-btn";
-  pauseBtn.title       = entry.disabled ? "Return to wheel" : "Remove from wheel";
-  pauseBtn.textContent = entry.disabled ? "▶" : "⏸";
-  pauseBtn.addEventListener("click", async () => {
-    try {
-      const updated = await api(`/api/entries/${entry.id}`, {
-        method: "PUT",
-        body: { disabled: !entry.disabled },
-      });
-      const idx = entries.findIndex(e => e.id === updated.id);
-      if (idx !== -1) entries[idx] = updated;
-      render();
-    } catch (e) { alert(e.message); }
-  });
-
-  const notesBtn = document.createElement("button");
-  notesBtn.className   = "icon-btn notes-btn" + (entry.notes ? " has-notes" : "");
-  notesBtn.title       = entry.notes ? "View/edit notes" : "Add notes";
-  notesBtn.textContent = "📝";
-  notesBtn.addEventListener("click", () => openNotesModal(entry));
+  // Only show list membership when viewing "All Titles" — when a specific
+  // list is active, membership in it is already implied by being visible.
+  const listBadges = [];
+  if (!activeListId) {
+    for (const listId of entry.listIds || []) {
+      const list = lists.find(l => l.id === listId);
+      if (!list) continue;
+      const badge = document.createElement("span");
+      badge.className   = "list-badge";
+      badge.textContent = list.name;
+      listBadges.push(badge);
+    }
+  }
 
   const editBtn = document.createElement("button");
   editBtn.className   = "icon-btn";
@@ -534,25 +1079,13 @@ function makeEntryItem(entry) {
   editBtn.textContent = "✏️";
   editBtn.addEventListener("click", () => enterEditMode(li, entry));
 
-  let refreshBtn = null;
-  if (entry.tmdbId) {
-    const stale = isTmdbDataStale(entry);
-    refreshBtn = document.createElement("button");
-    refreshBtn.className   = "icon-btn refresh-btn" + (stale ? " stale" : "");
-    refreshBtn.title       = stale
-      ? "TMDB data may be out of date — click to refresh"
-      : "Refresh poster/genres/streaming info from TMDB";
-    refreshBtn.textContent = "🔄";
-    refreshBtn.addEventListener("click", () => refreshEntryFromTmdb(entry, refreshBtn));
-  }
-
   const delBtn = document.createElement("button");
   delBtn.className   = "icon-btn del";
   delBtn.title       = "Delete";
   delBtn.textContent = "✕";
   delBtn.addEventListener("click", () => removeEntry(entry.id));
 
-  li.append(poster, titleSpan, catBadge, yearBadge);
+  li.append(poster, titleSpan, catBadge, yearBadge, ...listBadges);
 
   const entryWeight = entry.weight ?? 100;
   if (entryWeight !== 100) {
@@ -563,36 +1096,28 @@ function makeEntryItem(entry) {
     li.appendChild(wb);
   }
 
-  li.append(pauseBtn, notesBtn, editBtn);
-  if (refreshBtn) li.appendChild(refreshBtn);
-  li.appendChild(delBtn);
+  li.append(editBtn, delBtn);
   return li;
 }
 
-async function refreshEntryFromTmdb(entry, btnEl) {
-  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "…"; }
-  try {
-    const details = await api(`/api/tmdb/details/${entry.type}/${entry.tmdbId}`);
-    const updated = await api(`/api/entries/${entry.id}`, {
-      method: "PUT",
-      body: {
-        posterPath:     details.posterPath,
-        overview:        details.overview,
-        genres:          details.genres,
-        releaseYear:     details.releaseYear,
-        runtimeMinutes:  entry.type === "movie" ? details.runtimeMinutes : entry.runtimeMinutes,
-        voteAverage:     details.voteAverage,
-        whereToWatch:    details.whereToWatch,
-        tmdbFetchedAt:   new Date().toISOString(),
-      },
-    });
-    const idx = entries.findIndex(e => e.id === updated.id);
-    if (idx !== -1) entries[idx] = updated;
-    render();
-  } catch (e) {
-    alert(`Refresh failed: ${e.message}`);
-    if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔄"; }
-  }
+// Re-fetches one entry's poster/genres/overview/rating/streaming providers
+// from TMDB. Used only by the bulk "Refresh All TMDB Data" settings action
+// now -- there's no more per-entry refresh icon in the title list.
+async function refreshSingleEntryFromTmdb(entry) {
+  const details = await api(`/api/tmdb/details/${entry.type}/${entry.tmdbId}`);
+  return api(`/api/entries/${entry.id}`, {
+    method: "PUT",
+    body: {
+      posterPath:     details.posterPath,
+      overview:       details.overview,
+      genres:         details.genres,
+      releaseYear:    details.releaseYear,
+      runtimeMinutes: entry.type === "movie" ? details.runtimeMinutes : entry.runtimeMinutes,
+      voteAverage:    details.voteAverage,
+      whereToWatch:   details.whereToWatch,
+      tmdbFetchedAt:  new Date().toISOString(),
+    },
+  });
 }
 
 function enterEditMode(li, entry) {
@@ -648,13 +1173,21 @@ function enterEditMode(li, entry) {
   const wtwEditor = createWtwEditor(entry.whereToWatch || []);
   wtwWrap.appendChild(wtwEditor.el);
 
+  const listsWrap = document.createElement("div");
+  listsWrap.className = "wtw-editor";
+  const listsLabel = document.createElement("div");
+  listsLabel.className = "wtw-label";
+  listsLabel.textContent = "Lists";
+  const listEditor = createListMembershipEditor(entry.listIds || []);
+  listsWrap.append(listsLabel, listEditor.el);
+
   const topRow = document.createElement("div");
   topRow.className = "edit-checks";
   topRow.append(nameInput, catInput, genresInput, yearInput, runtimeInput, typeToggle, wLabel);
 
   li.innerHTML = "";
   li.style.flexWrap = "wrap";
-  li.append(saveBtn, cancelBtn, topRow, wtwWrap);
+  li.append(saveBtn, cancelBtn, topRow, wtwWrap, listsWrap);
 
   async function doSave() {
     const title = nameInput.value.trim();
@@ -668,6 +1201,7 @@ function enterEditMode(li, entry) {
       type: editType,
       weight: Math.max(1, Math.min(999, parseInt(wInput.value) || 100)),
       whereToWatch: wtwEditor.getList(),
+      listIds: listEditor.getList(),
     };
     try {
       const updated = await api(`/api/entries/${entry.id}`, { method: "PUT", body });
@@ -819,6 +1353,10 @@ function openReviewSection(details) {
   addWtwEditor = createWtwEditor(details.whereToWatch || []);
   addWtwMount.appendChild(addWtwEditor.el);
 
+  addListsMount.innerHTML = "";
+  addListEditor = createListMembershipEditor(activeListId ? [activeListId] : []);
+  addListsMount.appendChild(addListEditor.el);
+
   addTitleInput.focus();
 }
 
@@ -839,6 +1377,10 @@ function openManualEntry() {
   addWtwMount.innerHTML = "";
   addWtwEditor = createWtwEditor([]);
   addWtwMount.appendChild(addWtwEditor.el);
+
+  addListsMount.innerHTML = "";
+  addListEditor = createListMembershipEditor(activeListId ? [activeListId] : []);
+  addListsMount.appendChild(addListEditor.el);
 
   addTitleInput.focus();
 }
@@ -883,6 +1425,7 @@ async function submitAddEntry() {
       runtimeMinutes: parseInt(addRuntimeInput.value) || null,
       weight:         Math.max(1, Math.min(999, parseInt(addWeightInput.value) || 100)),
       whereToWatch:   addWtwEditor ? addWtwEditor.getList() : [],
+      listIds:        addListEditor ? addListEditor.getList() : [],
       tmdbId:         addSelectedTmdb ? addSelectedTmdb.tmdbId : null,
       posterPath:     addSelectedTmdb ? addSelectedTmdb.posterPath : "",
       overview:       addSelectedTmdb ? addSelectedTmdb.overview : "",
@@ -980,7 +1523,7 @@ function populateAddHistoryEntrySelect() {
   for (const entry of sorted) {
     const option = document.createElement("option");
     option.value = entry.id;
-    option.textContent = entry.disabled ? `${entry.title} (paused)` : entry.title;
+    option.textContent = entry.title;
     addHistoryEntrySelect.appendChild(option);
   }
 }
@@ -1244,7 +1787,11 @@ loadDefaultsBtn.addEventListener("click", async () => {
     const result = await api("/api/config/import", { method: "POST", body: config });
     entries  = result.entries;
     settings = result.settings;
+    lists    = result.lists;
+    activeListId = null;
+    try { localStorage.removeItem("watchWheelActiveListId"); } catch (e) {}
     applySettingsToPanel();
+    renderListSelect();
     settingsPanel.classList.add("hidden");
     render();
   } catch (e) {
@@ -1275,7 +1822,11 @@ clearBtn.addEventListener("click", async () => {
     const result = await api("/api/config/clear", { method: "POST" });
     entries  = result.entries;
     settings = result.settings;
+    lists    = result.lists;
+    activeListId = null;
+    try { localStorage.removeItem("watchWheelActiveListId"); } catch (e) {}
     applySettingsToPanel();
+    renderListSelect();
     settingsPanel.classList.add("hidden");
     render();
   } catch (e) {
@@ -1301,7 +1852,13 @@ importFile.addEventListener("change", async () => {
     if (!result.ok) throw new Error(data.error || "Import failed");
     entries  = data.entries;
     settings = data.settings;
+    lists    = data.lists;
+    if (activeListId && !lists.some(l => l.id === activeListId)) {
+      activeListId = null;
+      try { localStorage.removeItem("watchWheelActiveListId"); } catch (e) {}
+    }
     applySettingsToPanel();
+    renderListSelect();
     render();
   } catch (e) {
     alert(`Import failed: ${e.message}`);

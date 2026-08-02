@@ -29,7 +29,10 @@
       "tmdbId": 278,
       "runtimeMinutes": 142,
       "voteAverage": 8.727,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-godfather",
@@ -70,7 +73,10 @@
       "tmdbId": 238,
       "runtimeMinutes": 175,
       "voteAverage": 8.7,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-darkknight",
@@ -104,7 +110,10 @@
       "tmdbId": 155,
       "runtimeMinutes": 152,
       "voteAverage": 8.534,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-pulpfiction",
@@ -162,7 +171,10 @@
       "tmdbId": 680,
       "runtimeMinutes": 154,
       "voteAverage": 8.482,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-forrestgump",
@@ -212,7 +224,10 @@
       "tmdbId": 13,
       "runtimeMinutes": 142,
       "voteAverage": 8.464,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-inception",
@@ -238,7 +253,10 @@
       "tmdbId": 27205,
       "runtimeMinutes": 148,
       "voteAverage": 8.4,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-matrix",
@@ -258,7 +276,10 @@
       "tmdbId": 603,
       "runtimeMinutes": 136,
       "voteAverage": 8.253,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-interstellar",
@@ -300,7 +321,10 @@
       "tmdbId": 157336,
       "runtimeMinutes": 169,
       "voteAverage": 8.483,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-gladiator",
@@ -346,7 +370,10 @@
       "tmdbId": 98,
       "runtimeMinutes": 155,
       "voteAverage": 8.23,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-jurassicpark",
@@ -366,7 +393,10 @@
       "tmdbId": 329,
       "runtimeMinutes": 127,
       "voteAverage": 7.976,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-titanic",
@@ -439,7 +469,10 @@
       "tmdbId": 597,
       "runtimeMinutes": 194,
       "voteAverage": 7.902,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-fellowship",
@@ -473,7 +506,10 @@
       "tmdbId": 120,
       "runtimeMinutes": 179,
       "voteAverage": 8.44,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-starwars",
@@ -503,7 +539,10 @@
       "tmdbId": 11,
       "runtimeMinutes": 121,
       "voteAverage": 8.206,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-backtofuture",
@@ -524,7 +563,10 @@
       "tmdbId": 105,
       "runtimeMinutes": 116,
       "voteAverage": 8.327,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-goodfellas",
@@ -549,7 +591,10 @@
       "tmdbId": 769,
       "runtimeMinutes": 145,
       "voteAverage": 8.452,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-silencelambs",
@@ -595,7 +640,10 @@
       "tmdbId": 274,
       "runtimeMinutes": 119,
       "voteAverage": 8.345,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-fightclub",
@@ -615,7 +663,10 @@
       "tmdbId": 550,
       "runtimeMinutes": 139,
       "voteAverage": 8.438,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-parasite",
@@ -641,7 +692,10 @@
       "tmdbId": 496243,
       "runtimeMinutes": 133,
       "voteAverage": 8.489,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-toystory",
@@ -672,7 +726,10 @@
       "tmdbId": 862,
       "runtimeMinutes": 81,
       "voteAverage": 7.984,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-spiritedaway",
@@ -706,7 +763,10 @@
       "tmdbId": 129,
       "runtimeMinutes": 125,
       "voteAverage": 8.534,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-madmax",
@@ -727,7 +787,10 @@
       "tmdbId": 76341,
       "runtimeMinutes": 121,
       "voteAverage": 7.636,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-getout",
@@ -753,7 +816,10 @@
       "tmdbId": 419430,
       "runtimeMinutes": 104,
       "voteAverage": 7.624,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-lalaland",
@@ -774,7 +840,10 @@
       "tmdbId": 313369,
       "runtimeMinutes": 129,
       "voteAverage": 7.897,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-knivesout",
@@ -808,7 +877,10 @@
       "tmdbId": 546554,
       "runtimeMinutes": 131,
       "voteAverage": 7.84,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-breakingbad",
@@ -837,7 +909,10 @@
       "tmdbId": 1396,
       "runtimeMinutes": null,
       "voteAverage": 8.949,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-thewire",
@@ -870,7 +945,10 @@
       "tmdbId": 1438,
       "runtimeMinutes": null,
       "voteAverage": 8.637,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-got",
@@ -904,7 +982,10 @@
       "tmdbId": 1399,
       "runtimeMinutes": null,
       "voteAverage": 8.468,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-theoffice",
@@ -936,7 +1017,10 @@
       "tmdbId": 2316,
       "runtimeMinutes": null,
       "voteAverage": 8.6,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-friends",
@@ -972,7 +1056,10 @@
       "tmdbId": 1668,
       "runtimeMinutes": null,
       "voteAverage": 8.413,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-strangerthings",
@@ -1002,7 +1089,10 @@
       "tmdbId": 66732,
       "runtimeMinutes": null,
       "voteAverage": 8.556,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-sopranos",
@@ -1035,7 +1125,10 @@
       "tmdbId": 1398,
       "runtimeMinutes": null,
       "voteAverage": 8.671,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-bettercallsaul",
@@ -1064,7 +1157,10 @@
       "tmdbId": 60059,
       "runtimeMinutes": null,
       "voteAverage": 8.71,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-mandalorian",
@@ -1089,7 +1185,10 @@
       "tmdbId": 82856,
       "runtimeMinutes": null,
       "voteAverage": 8.408,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-fargo",
@@ -1114,7 +1213,10 @@
       "tmdbId": 60622,
       "runtimeMinutes": null,
       "voteAverage": 8.288,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-succession",
@@ -1147,7 +1249,10 @@
       "tmdbId": 76331,
       "runtimeMinutes": null,
       "voteAverage": 8.301,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-thecrown",
@@ -1175,7 +1280,10 @@
       "tmdbId": 65494,
       "runtimeMinutes": null,
       "voteAverage": 8.184,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-chernobyl",
@@ -1207,7 +1315,10 @@
       "tmdbId": 87108,
       "runtimeMinutes": null,
       "voteAverage": 8.721,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-tedlasso",
@@ -1244,7 +1355,10 @@
       "tmdbId": 97546,
       "runtimeMinutes": null,
       "voteAverage": 8.34,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-brooklyn99",
@@ -1281,7 +1395,10 @@
       "tmdbId": 48891,
       "runtimeMinutes": null,
       "voteAverage": 8.209,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
     },
     {
       "id": "def-avatartla",
@@ -1335,7 +1452,16 @@
       "tmdbId": 246,
       "runtimeMinutes": null,
       "voteAverage": 8.775,
-      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00"
+      "tmdbFetchedAt": "2026-08-02T02:14:05.099653+00:00",
+      "listIds": [
+        "def-list-starter"
+      ]
+    }
+  ],
+  "lists": [
+    {
+      "id": "def-list-starter",
+      "name": "Starter Titles"
     }
   ]
 }

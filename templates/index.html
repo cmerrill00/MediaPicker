@@ -21,6 +21,12 @@
       </div>
     </header>
 
+    <!-- List scope selector -->
+    <div id="list-scope-row" class="list-scope-row">
+      <select id="list-select"></select>
+      <button id="manage-lists-btn" class="icon-btn" title="Manage lists">📋</button>
+    </div>
+
     <!-- Settings panel -->
     <div id="settings-panel" class="settings-panel hidden">
       <h3>Weighting Settings</h3>
@@ -72,6 +78,42 @@
       </div>
       <button id="tmdb-key-remove-btn" class="config-btn config-btn-danger hidden">Remove Key</button>
       <p class="tmdb-key-help">Get a free key from <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">themoviedb.org/settings/api</a> (requires a free TMDB account). Enables search, posters, and auto-filled info; without it you can still add titles manually. Takes effect immediately, no restart needed.</p>
+      <p id="refresh-all-status" class="tmdb-key-status"></p>
+      <button id="refresh-all-btn" class="config-btn">🔄 Refresh All TMDB Data</button>
+
+      <div class="settings-divider"></div>
+
+      <div class="settings-section-label">Media Servers</div>
+
+      <div class="media-server-block">
+        <div class="media-server-name">Plex</div>
+        <p id="plex-status" class="tmdb-key-status"></p>
+        <div class="add-food-row">
+          <input type="text" id="plex-url-input" placeholder="http://plex-server:32400" autocomplete="off">
+          <input type="password" id="plex-token-input" placeholder="X-Plex-Token" autocomplete="off">
+        </div>
+        <div class="config-actions">
+          <button id="plex-test-btn" class="config-btn">Test Connection</button>
+          <button id="plex-save-btn" class="config-btn">Save</button>
+          <button id="plex-remove-btn" class="config-btn config-btn-danger hidden">Remove</button>
+        </div>
+      </div>
+
+      <div class="media-server-block">
+        <div class="media-server-name">Jellyfin</div>
+        <p id="jellyfin-status" class="tmdb-key-status"></p>
+        <div class="add-food-row">
+          <input type="text" id="jellyfin-url-input" placeholder="http://jellyfin-server:8096" autocomplete="off">
+          <input type="password" id="jellyfin-key-input" placeholder="API Key" autocomplete="off">
+        </div>
+        <div class="config-actions">
+          <button id="jellyfin-test-btn" class="config-btn">Test Connection</button>
+          <button id="jellyfin-save-btn" class="config-btn">Save</button>
+          <button id="jellyfin-remove-btn" class="config-btn config-btn-danger hidden">Remove</button>
+        </div>
+      </div>
+
+      <button id="import-media-btn" class="config-btn hidden">⬇ Import Media</button>
 
       <div class="settings-divider"></div>
 
@@ -116,6 +158,11 @@
     <div class="section-header">
       <h2>Titles</h2>
       <button id="add-toggle-btn">+ Add Title</button>
+    </div>
+
+    <div class="entry-search-row">
+      <input type="search" id="entry-search-input" placeholder="Search titles..." autocomplete="off">
+      <span id="entry-search-count" class="entry-search-count"></span>
     </div>
 
     <div id="add-entry-panel" class="hidden">
@@ -164,6 +211,11 @@
           <div class="wtw-editor">
             <div class="wtw-label">Where to watch</div>
             <div id="add-wtw-mount"></div>
+          </div>
+
+          <div class="wtw-editor">
+            <div class="wtw-label">Lists</div>
+            <div id="add-lists-mount"></div>
           </div>
 
           <div class="add-food-options">
@@ -221,13 +273,31 @@
           <li><strong>Weight %</strong> — relative spin probability (default 100). 200 = twice as likely, 50 = half as likely.</li>
         </ul>
 
-        <h4>Managing Your List</h4>
-        <p>Each entry shows four icons on the right:</p>
+        <h4>Import from Plex/Jellyfin</h4>
+        <p>Configure a Plex and/or Jellyfin server in the <strong>⚙</strong> settings panel (URL + token/API key, verified with <strong>Test Connection</strong>), then click <strong>⬇ Import Media</strong>.</p>
         <ul>
-          <li><strong>⏸</strong> — Temporarily removes the entry from the wheel without deleting it. Click <strong>▶</strong> to bring it back.</li>
-          <li><strong>📝</strong> — Opens a notes panel for freeform thoughts. The icon turns gold once notes are saved.</li>
+          <li>Choose which collections to pull from (e.g. just Movies, just TV Shows, a "Kids" or "Home Videos" library) — all are checked by default, uncheck any you don't want.</li>
+          <li>Every title is matched against TMDB — using the TMDB id Plex/Jellyfin already stored when it scanned your library, or a best-effort title search if one isn't available.</li>
+          <li>Each title shows a match badge: <strong>✓ TMDB match</strong> (high confidence, checked by default), <strong>≈ best guess</strong> (from a title search — unchecked by default, since a search match can occasionally be completely wrong), or <strong>✕ no match</strong> (unchecked, imports with no metadata if you check it anyway).</li>
+          <li>Titles already in your list are shown unchecked so you don't get duplicates — check the box yourself if you want one anyway.</li>
+          <li>Pick a destination list (or create a new one), then <strong>Import Selected</strong>.</li>
+        </ul>
+
+        <h4>Managing Your List</h4>
+        <p>Use the search box above the title list to quickly find an entry by title — handy once you've imported a large library.</p>
+        <p>Each entry shows two icons on the right:</p>
+        <ul>
           <li><strong>✏️</strong> — Opens an inline editor for all fields.</li>
           <li><strong>✕</strong> — Permanently removes the entry.</li>
+        </ul>
+        <p>To refresh poster/genres/streaming info from TMDB for every TMDB-linked title at once, use <strong>Refresh All TMDB Data</strong> in the <strong>⚙</strong> settings panel.</p>
+
+        <h4>Lists</h4>
+        <p>Organize titles into named lists using the dropdown above the wheel. A title can belong to any number of lists at once (or none) — it's not a folder, it's tags. Selecting a list narrows both the wheel and the title-management list to just that list's members; choose <strong>All Titles</strong> to see everything again.</p>
+        <ul>
+          <li>Click <strong>📋</strong> next to the dropdown to create, rename, or delete lists. Deleting a list never deletes its titles — they're just no longer tagged with it.</li>
+          <li>Assign a title to any number of lists via the <strong>Lists</strong> chips in the Add Title panel or the ✏️ inline editor.</li>
+          <li>Watch history and recency weighting are global — they're not affected by which list you're viewing.</li>
         </ul>
 
         <h4>Filtering the Wheel</h4>
@@ -267,21 +337,6 @@
     </div>
   </div>
 
-  <!-- Notes modal -->
-  <div id="notes-modal" class="modal-overlay hidden">
-    <div class="modal modal-notes">
-      <div class="modal-header">
-        <h3 id="notes-modal-title">Notes</h3>
-        <button id="notes-close-btn" class="modal-close">✕</button>
-      </div>
-      <textarea id="notes-textarea" placeholder="Where you left off, recommendations, anything worth remembering..."></textarea>
-      <div class="modal-footer">
-        <button id="notes-save-btn">Save Notes</button>
-        <button id="notes-cancel-btn">Cancel</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Add past history entry modal -->
   <div id="add-history-modal" class="modal-overlay hidden">
     <div class="modal modal-add-history">
@@ -298,6 +353,72 @@
       <div class="modal-footer">
         <button id="add-history-save-btn">Add to History</button>
         <button id="add-history-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage lists modal -->
+  <div id="lists-modal" class="modal-overlay hidden">
+    <div class="modal modal-lists">
+      <div class="modal-header">
+        <h3>Manage Lists</h3>
+        <button id="lists-close-btn" class="modal-close">✕</button>
+      </div>
+      <ul id="lists-manage-list" class="lists-manage-list"></ul>
+      <div class="add-food-row">
+        <input id="new-list-name-input" type="text" placeholder="New list name..." maxlength="40">
+        <button id="new-list-add-btn">+ Add</button>
+      </div>
+      <div class="modal-footer">
+        <button id="lists-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import media modal -->
+  <div id="import-modal" class="modal-overlay hidden">
+    <div class="modal modal-import">
+      <div class="modal-header">
+        <h3>Import Media</h3>
+        <button id="import-close-btn" class="modal-close">✕</button>
+      </div>
+
+      <div id="import-source-step">
+        <p class="import-step-label">Import from:</p>
+        <div class="search-type-toggle">
+          <button id="import-source-plex-btn" class="mode-btn" type="button">Plex</button>
+          <button id="import-source-jellyfin-btn" class="mode-btn" type="button">Jellyfin</button>
+        </div>
+
+        <p class="import-step-label">Collections:</p>
+        <ul id="import-library-list" class="lists-manage-list"></ul>
+
+        <button id="import-fetch-btn">Fetch &amp; Match</button>
+        <p id="import-fetch-status" class="search-status hidden"></p>
+      </div>
+
+      <div id="import-review-step" class="hidden">
+        <div class="add-food-row">
+          <label for="import-list-select" class="import-step-label">Add to list:</label>
+          <select id="import-list-select"></select>
+        </div>
+        <div id="import-new-list-row" class="add-food-row hidden">
+          <input id="import-new-list-input" type="text" placeholder="New list name..." maxlength="40">
+          <button id="import-new-list-create-btn" type="button">Create</button>
+        </div>
+
+        <div class="import-review-actions">
+          <button id="import-select-all-btn" type="button" class="link-btn">Select All</button>
+          <button id="import-select-none-btn" type="button" class="link-btn">Select None</button>
+          <span id="import-summary" class="import-summary"></span>
+        </div>
+
+        <ul id="import-candidate-list" class="import-candidate-list"></ul>
+      </div>
+
+      <div class="modal-footer">
+        <button id="import-commit-btn" class="hidden">Import Selected</button>
+        <button id="import-cancel-btn">Cancel</button>
       </div>
     </div>
   </div>

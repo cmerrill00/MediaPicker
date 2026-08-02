@@ -17,13 +17,14 @@ against the implementation at the time. All three are now addressed:
    any chip is TMDB-sourced, in addition to the sitewide footer mention.
 
 3. ~~**TMDB-sourced data is cached indefinitely.**~~ Fixed — entries now track
-   `tmdbFetchedAt`. A 🔄 refresh icon (only shown for entries with a `tmdbId`) re-fetches
-   poster/genres/overview/rating/streaming providers on demand, and turns gold once the
-   cached data is more than `TMDB_STALE_DAYS` (150 days, ~5 months) old as a nudge to
-   refresh before the 6-month terms limit. This is manual, not automatic — there's no
-   background job/scheduler in this app's architecture — so data can still go stale if
-   never refreshed, but there's now a clear, visible prompt to do so well before the
-   limit is reached.
+   `tmdbFetchedAt`. A **🔄 Refresh All TMDB Data** button in the settings panel (originally
+   a per-entry icon in the title list, moved to Settings as a bulk action) re-fetches
+   poster/genres/overview/rating/streaming providers for every TMDB-linked title in one
+   click, with a status line showing how many titles are more than `TMDB_STALE_DAYS`
+   (150 days, ~5 months) old as a nudge to refresh before the 6-month terms limit. This
+   is manual, not automatic — there's no background job/scheduler in this app's
+   architecture — so data can still go stale if never refreshed, but there's now a
+   clear, visible prompt to do so well before the limit is reached.
 
 ## Other notes
 
